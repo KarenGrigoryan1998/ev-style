@@ -108,15 +108,24 @@ export async function POST(request: Request): Promise<Response> {
   }
   if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE
 
-  try {
-    const res = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(token)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    if (!res.ok) console.error('[meta-capi]', res.status, (await res.text()).slice(0, 500))
-  } catch (err) {
-    console.error('[meta-capi] request failed', err)
+  const url = `https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(token)}`
+  const payloadJson = JSON.stringify(payload)
+  // One retry — a transient network blip or a brief Graph API error shouldn't permanently drop the event
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payloadJson })
+      if (res.ok) break
+      const text = (await res.text()).slice(0, 500)
+      // 4xx (bad token, malformed payload, …) won't succeed on retry
+      if (attempt === 2 || (res.status >= 400 && res.status < 500)) {
+        console.error('[meta-capi]', res.status, text)
+        break
+      }
+      await new Promise((r) => setTimeout(r, 300))
+    } catch (err) {
+      if (attempt === 2) console.error('[meta-capi] request failed', err)
+      else await new Promise((r) => setTimeout(r, 300))
+    }
   }
   // Always quiet for the browser
   return noContent()
