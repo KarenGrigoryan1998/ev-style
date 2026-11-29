@@ -4,9 +4,10 @@
  */
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ChevronLeft, Clock, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
+import { ChevronLeft, Clock, Expand, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
 import { Seo } from '@/components/layout/Seo'
 import { ProductImage } from '@/components/product/ProductImage'
+import { ImageLightbox } from '@/components/product/ImageLightbox'
 import { ProductBadges } from '@/components/product/ProductBadges'
 import { ColorDots } from '@/components/product/ColorDots'
 import { ProductCard } from '@/components/product/ProductCard'
@@ -29,6 +30,7 @@ export default function Product() {
   const [active, setActive] = useState(0)
   const [variantId, setVariantId] = useState<string>('')
   const [showVideo, setShowVideo] = useState(false)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
 
   useEffect(() => {
     if (product) track('ViewContent', productParams(product))
@@ -66,10 +68,25 @@ export default function Product() {
               {showVideo && product.video ? (
                 <video src={product.video} className="aspect-square w-full bg-night-950 object-cover" autoPlay muted loop playsInline controls />
               ) : (
-                <ProductImage base={thumbs[active]} alt={name} priority className="aspect-square" sizes="(min-width:1024px) 50vw, 100vw" placeholderText={t('products.noPhoto')} />
+                <button
+                  type="button"
+                  onClick={() => thumbs[active] && setLightboxOpen(true)}
+                  aria-label={t('product.zoom')}
+                  className="block w-full"
+                >
+                  <ProductImage base={thumbs[active]} alt={name} priority className="aspect-square" sizes="(min-width:1024px) 50vw, 100vw" placeholderText={t('products.noPhoto')} />
+                  {thumbs[active] && (
+                    <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-night-950/70 text-white backdrop-blur">
+                      <Expand size={18} aria-hidden />
+                    </span>
+                  )}
+                </button>
               )}
               <ProductBadges product={product} className="absolute left-4 top-4" />
             </div>
+            {lightboxOpen && thumbs.length > 0 && (
+              <ImageLightbox images={thumbs} index={active} alt={name} onClose={() => setLightboxOpen(false)} onChange={setActive} />
+            )}
             {(thumbs.length > 1 || product.video) && (
               <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
                 {thumbs.map((b, i) => (
