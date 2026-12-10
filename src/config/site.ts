@@ -12,13 +12,13 @@ export const site = {
 
   contacts: {
     /** Shown on the site */
-    phoneDisplay: '+374 77 31 65 66',
+    phoneDisplay: '+374 41 67 65 66',
     /** Used for tel: links */
-    phone: '+37477316566',
+    phone: '+37441676566',
     /** WhatsApp number, digits only, no + */
-    whatsapp: '37477316566',
+    whatsapp: '37441676566',
     /** Viber number, digits only with country code */
-    viber: '37477316566',
+    viber: '37441676566',
     /** Facebook Messenger (m.me/<page id>) */
     messenger: 'https://m.me/61594849786252',
     email: '',
