@@ -90,6 +90,8 @@ export async function POST(request: Request): Promise<Response> {
       client_ip_address: ip,
       fbp: cookie(cookies, '_fbp') ?? str(body.fbp, 200),
       fbc: cookie(cookies, '_fbc') ?? str(body.fbc, 500),
+      // Anonymous per-visitor id (not personal data) — Meta's own guidance: not hashed, no hash required
+      external_id: str(body.external_id, 100),
     }).filter(([, v]) => v),
   )
 

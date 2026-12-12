@@ -6,11 +6,14 @@
  *   banner is still open are kept in memory and sent on "Accept" (dropped on "Only necessary").
  * - Scripts are injected when the browser is idle after the page has loaded (keeps Lighthouse 90+).
  * - Every event gets a unique event_id, shared by the Pixel and the Conversions API (de-duplication).
+ * - `_fbp`/`_fbc` are set by us (see lib/utm.ts), not left to fbevents.js, so Conversions API events
+ *   have a browser id even before the real Pixel script has loaded. A per-visitor external_id
+ *   (anonymous, in localStorage) is also sent on both — improves Event Match Quality.
  * - `?debug=1` in the URL logs every event to the console and shows a "Tracking debug" badge.
  */
 import { site } from '@/config/site'
 import type { Product } from './types'
-import { getUtmParams, setFbcCookie, type UtmParams } from './utm'
+import { getUtmParams, setFbcCookie, setFbpCookie, type UtmParams } from './utm'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare global {
@@ -154,6 +157,25 @@ const uuid = () =>
         return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16)
       })
 
+const EXTERNAL_ID_KEY = 'evstyle-eid'
+let externalId: string | undefined
+
+/** Anonymous id for this visitor (not personal data) — kept in localStorage, sent as Meta's "external_id" for advanced matching */
+function getExternalId(): string | undefined {
+  if (externalId) return externalId
+  if (typeof window === 'undefined') return undefined
+  try {
+    externalId = localStorage.getItem(EXTERNAL_ID_KEY) ?? undefined
+    if (!externalId) {
+      externalId = uuid()
+      localStorage.setItem(EXTERNAL_ID_KEY, externalId)
+    }
+  } catch {
+    externalId = uuid()
+  }
+  return externalId
+}
+
 /** Send one event to every configured platform (Meta Pixel + CAPI, GA4, TikTok). */
 export function track(name: EventName, params: TrackParams = {}) {
   if (typeof window === 'undefined') return
@@ -265,6 +287,7 @@ function sendToConversionsApi(eventName: string, ev: QueuedEvent, customData: Re
         custom_data: customData,
         fbp: readCookie('_fbp'),
         fbc: readCookie('_fbc'),
+        external_id: getExternalId(),
       }),
     }).catch(() => {})
   } catch {
@@ -279,6 +302,7 @@ function start() {
   if (started || !trackingEnabled || typeof window === 'undefined') return
   started = true
   setFbcCookie()
+  setFbpCookie()
   const scripts: string[] = []
 
   if (ids.metaPixelId && !window.fbq) {
@@ -294,7 +318,8 @@ function start() {
     window.fbq = n
     window._fbq = n
     window.fbq('set', 'autoConfig', false, ids.metaPixelId)
-    window.fbq('init', ids.metaPixelId)
+    // external_id: anonymous per-visitor id (not personal data) — improves Event Match Quality
+    window.fbq('init', ids.metaPixelId, clean({ external_id: getExternalId() }))
     scripts.push('https://connect.facebook.net/en_US/fbevents.js')
   }
 

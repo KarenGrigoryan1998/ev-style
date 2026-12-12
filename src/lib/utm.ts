@@ -64,3 +64,17 @@ export function setFbcCookie() {
   const secure = window.location.protocol === 'https:' ? '; Secure' : ''
   document.cookie = `_fbc=fb.1.${Date.now()}.${fbclid}; Max-Age=7776000; Path=/; SameSite=Lax${secure}`
 }
+
+/**
+ * Sets the `_fbp` cookie ourselves (fb.1.<timestamp>.<random>) instead of waiting for fbevents.js,
+ * which we only load on browser idle — without this, early events (first PageView, a fast click)
+ * are sent to the Conversions API with no browser id. Meta's own script reuses an existing cookie
+ * instead of overwriting it, so this is safe once the real Pixel script loads too.
+ */
+export function setFbpCookie() {
+  if (typeof document === 'undefined') return
+  if (document.cookie.match(/(?:^|;\s*)_fbp=/)) return
+  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+  const random = Math.round(Math.random() * 2147483647)
+  document.cookie = `_fbp=fb.1.${Date.now()}.${random}; Max-Age=7776000; Path=/; SameSite=Lax${secure}`
+}
