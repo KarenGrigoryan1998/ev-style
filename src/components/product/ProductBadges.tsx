@@ -1,4 +1,4 @@
-import { Sparkles, Tag, Wrench } from 'lucide-react'
+import { Hourglass, Sparkles, Tag, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { Product } from '@/lib/types'
 
@@ -17,6 +17,11 @@ export function ProductBadges({ product, className = '' }: { product: Product; c
       {product.status === 'preorder' && (
         <span className={`${base} bg-red-500/90 text-white`}>
           <Tag size={12} aria-hidden /> {t('badges.preorder')}
+        </span>
+      )}
+      {product.status === 'coming_soon' && (
+        <span className={`${base} border border-sky-300/30 bg-night-950/70 text-sky-200`}>
+          <Hourglass size={12} aria-hidden /> {t('badges.comingSoon')}
         </span>
       )}
       {product.freeInstallation && (

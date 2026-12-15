@@ -33,7 +33,8 @@
   "badges": {
     "preorder": "Ակցիա −{{percent}}%",
     "freeInstallation": "Անվճար տեղադրում",
-    "new": "Նոր"
+    "new": "Նոր",
+    "comingSoon": "Շուտով կլինի առկա"
   },
   "colors": {
     "label": "Գույներ",
@@ -227,6 +228,7 @@
   "product": {
     "compatibleModels": "Համատեղելի մոդելներ",
     "deliveryPreorder": "Նախապատվեր՝ մոտ {{weeks}} շաբաթ, {{percent}}% զեղչ",
+    "deliveryComingSoon": "Շուտով կլինի առկա մեր մոտ՝ հետևեք թարմացումներին",
     "freeDelivery": "Անվճար առաքում Արաբկիրում, Երևանում՝ {{freeFrom}}-ից",
     "related": "Ձեզ կարող է հետաքրքրել նաև",
     "video": "Տեսանյութ",

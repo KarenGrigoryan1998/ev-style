@@ -4,7 +4,7 @@
  */
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ChevronLeft, Clock, Expand, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
+import { ChevronLeft, Clock, Expand, Hourglass, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
 import { Seo } from '@/components/layout/Seo'
 import { ProductImage } from '@/components/product/ProductImage'
 import { ImageLightbox } from '@/components/product/ImageLightbox'
@@ -194,8 +194,14 @@ export default function Product() {
 
             <ul className="card mt-8 space-y-3 p-5 text-sm text-mist-300">
               <li className="flex gap-3">
-                {product.status === 'preorder' ? <Clock size={18} className="shrink-0 text-amber-300" aria-hidden /> : <Zap size={18} className="shrink-0 text-ev" aria-hidden />}
-                {product.status === 'preorder' ? t('product.deliveryPreorder') : t('product.deliveryAsk')}
+                {product.status === 'preorder' ? (
+                  <Clock size={18} className="shrink-0 text-amber-300" aria-hidden />
+                ) : product.status === 'coming_soon' ? (
+                  <Hourglass size={18} className="shrink-0 text-sky-300" aria-hidden />
+                ) : (
+                  <Zap size={18} className="shrink-0 text-ev" aria-hidden />
+                )}
+                {product.status === 'preorder' ? t('product.deliveryPreorder') : product.status === 'coming_soon' ? t('product.deliveryComingSoon') : t('product.deliveryAsk')}
               </li>
               {product.freeInstallation && (
                 <li className="flex gap-3">

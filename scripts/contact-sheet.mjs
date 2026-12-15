@@ -17,7 +17,7 @@ if (!folder) {
   console.error('Usage: node scripts/contact-sheet.mjs "<folder>" [out.jpg]')
   process.exit(1)
 }
-const dir = path.join(SOURCE, 'products', folder)
+const dir = path.join(SOURCE, '01 Products', folder)
 const out = outArg || path.join(os.tmpdir(), 'evstyle-sheet.jpg')
 const files = []
 ;(function walk(d) {

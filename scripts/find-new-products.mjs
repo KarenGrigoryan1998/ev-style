@@ -13,7 +13,7 @@ import { PRODUCTS, SOURCE } from './media.config.mjs'
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|heic)$/i
 const VIDEO_EXT = /\.(mp4|mov)$/i
-const root = path.join(SOURCE, 'products')
+const root = path.join(SOURCE, '01 Products')
 if (!fs.existsSync(root)) {
   console.error('Products folder not found:', root)
   process.exit(1)
@@ -27,7 +27,7 @@ for (const [id, e] of Object.entries(PRODUCTS)) {
   const base = e.folder ? path.join(root, e.folder) : root
   const files = e.photos ?? (fs.existsSync(base) ? fs.readdirSync(base) : [])
   for (const f of files) {
-    const abs = path.join(base, f)
+    const abs = path.join(base, typeof f === 'string' ? f : f.file)
     used.add(abs)
     const top = path.relative(root, abs).split(path.sep)[0]
     if (!top.startsWith('..')) folderOwner.set(top, [...new Set([...(folderOwner.get(top) ?? []), id])])

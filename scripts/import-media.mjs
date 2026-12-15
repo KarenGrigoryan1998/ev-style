@@ -22,7 +22,7 @@ const PUB = path.resolve('public')
 const PRODUCTS_JSON = path.resolve('src/data/products.json')
 const WIDTHS = [480, 960, 1440]
 const IMAGE_EXT = /\.(jpe?g|png|webp)$/i
-const productsDir = path.join(SOURCE, 'products')
+const productsDir = path.join(SOURCE, '01 Products')
 
 const mkdir = (d) => fs.mkdirSync(d, { recursive: true })
 const warn = (...m) => console.warn('  ⚠', ...m)

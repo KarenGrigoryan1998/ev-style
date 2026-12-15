@@ -2,7 +2,7 @@ import type { CategoryId, ColorId, ModelId } from '@/config/catalog'
 
 export type Lang = 'hy' | 'en' | 'ru'
 export type Localized = Record<Lang, string>
-export type Status = 'in_stock' | 'preorder'
+export type Status = 'in_stock' | 'preorder' | 'coming_soon'
 
 /** A product option, e.g. filter type. Shown as a choice on the product page and added to the order message. */
 export interface Variant {

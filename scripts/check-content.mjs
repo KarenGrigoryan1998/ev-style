@@ -45,7 +45,7 @@ for (const [i, p] of products.entries()) {
   if (!Array.isArray(p.models) || !p.models.length) err(`${at}: "models" must list at least one model`)
   for (const m of p.models ?? []) if (!modelIds.has(m)) err(`${at}: unknown model "${m}" (allowed: ${[...modelIds].join(', ')})`)
   for (const c of p.colors ?? []) if (!colors.has(c)) err(`${at}: unknown colour "${c}" — add it to src/config/catalog.json`)
-  if (!['in_stock', 'preorder'].includes(p.status)) err(`${at}: "status" must be "in_stock" or "preorder"`)
+  if (!['in_stock', 'preorder', 'coming_soon'].includes(p.status)) err(`${at}: "status" must be "in_stock", "preorder" or "coming_soon"`)
   if (!p.priceOnRequest && typeof p.price !== 'number') err(`${at}: "price" must be a number, or set "priceOnRequest": true`)
   if (!hasText(p.name)) err(`${at}: "name" missing in ${missingLangs(p.name)}`)
   if (!hasText(p.description)) err(`${at}: "description" missing in ${missingLangs(p.description)}`)

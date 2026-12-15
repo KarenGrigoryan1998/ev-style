@@ -33,7 +33,8 @@
   "badges": {
     "preorder": "Акция −{{percent}}%",
     "freeInstallation": "Бесплатная установка",
-    "new": "Новинка"
+    "new": "Новинка",
+    "comingSoon": "Скоро в наличии"
   },
   "colors": {
     "label": "Цвета",
@@ -227,6 +228,7 @@
   "product": {
     "compatibleModels": "Совместимые модели",
     "deliveryPreorder": "Под заказ — около {{weeks}} недель, скидка {{percent}}%",
+    "deliveryComingSoon": "Скоро будет в наличии — следите за обновлениями",
     "freeDelivery": "Бесплатная доставка в Арабкире, по Еревану — от {{freeFrom}}",
     "related": "Вам может понравиться",
     "video": "Видео",

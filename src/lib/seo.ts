@@ -71,7 +71,8 @@ export function productJsonLd(p: Product, lang: Lang) {
       '@type': p.priceMax ? 'AggregateOffer' : 'Offer',
       priceCurrency: site.commerce.currency,
       ...(p.priceMax ? { lowPrice: p.price, highPrice: p.priceMax } : { price: p.price }),
-      availability: p.status === 'in_stock' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+      availability:
+        p.status === 'in_stock' ? 'https://schema.org/InStock' : p.status === 'coming_soon' ? 'https://schema.org/ComingSoon' : 'https://schema.org/PreOrder',
       seller: { '@id': abs('/#store') },
       url,
     }

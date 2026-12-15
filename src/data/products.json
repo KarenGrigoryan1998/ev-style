@@ -307,7 +307,7 @@
       "en": "Cabin air filter in 2 types: Aromatherapy — the factory standard type, and Antibacterial with silver ions (Ag+) for extra protection against bacteria. Recommended to replace once a year or every 10–15 thousand km.",
       "ru": "Салонный фильтр в 2 вариантах: «Ароматерапия» — заводской стандартный тип, и «Антибактериальный» с ионами серебра (Ag+) — дополнительная защита от бактерий. Рекомендуется менять раз в год или каждые 10–15 тыс. км."
     },
-    "featured": true,
+    "featured": false,
     "variants": [
       {
         "id": "aroma",
@@ -738,7 +738,8 @@
       "silver"
     ],
     "images": [
-      "/images/products/deepal-letter/1"
+      "/images/products/deepal-letter/1",
+      "/images/products/deepal-letter/2"
     ],
     "name": {
       "hy": "DEEPAL քրոմապատ մակագրություն",
@@ -746,10 +747,101 @@
       "ru": "Хромированная эмблема-надпись DEEPAL"
     },
     "description": {
-      "hy": "Ինքնասոսնձվող քրոմապատ «DEEPAL» մակագրություն՝ ետևի կամ կապոտի համար։ Հեշտ է տեղադրվում, առանց հատուկ գործիքների։",
-      "en": "A self-adhesive chrome \"DEEPAL\" letter emblem for the trunk or hood. Easy to fit, no special tools needed.",
-      "ru": "Самоклеящаяся хромированная надпись «DEEPAL» для багажника или капота. Легко устанавливается, без специальных инструментов."
+      "hy": "Ինքնասոսնձվող քրոմապատ «DEEPAL» մակագրություն՝ ետևի կամ կապոտի համար, 2 ոճով՝ դասական (տառերով) և սպորտ (կուրսիվ)։ Հեշտ է տեղադրվում, առանց հատուկ գործիքների։",
+      "en": "A self-adhesive chrome \"DEEPAL\" letter emblem for the trunk or hood, in 2 styles — Classic (block letters) and Sport (script logo). Easy to fit, no special tools needed.",
+      "ru": "Самоклеящаяся хромированная надпись «DEEPAL» для багажника или капота, в 2 стилях — классический (буквами) и спорт (курсив). Легко устанавливается, без специальных инструментов."
     },
+    "variants": [
+      {
+        "id": "classic",
+        "name": {
+          "hy": "Դասական",
+          "en": "Classic",
+          "ru": "Классический"
+        }
+      },
+      {
+        "id": "sport",
+        "name": {
+          "hy": "Սպորտ",
+          "en": "Sport",
+          "ru": "Спорт"
+        }
+      }
+    ],
     "featured": false
+  },
+  {
+    "id": "trunk-mat",
+    "slug": "tpe-trunk-mat",
+    "category": "interior",
+    "models": [
+      "SL03",
+      "S05",
+      "S07",
+      "L07",
+      "NEVO_Q05",
+      "EZ6"
+    ],
+    "price": null,
+    "priceOnRequest": true,
+    "status": "preorder",
+    "freeInstallation": false,
+    "isNew": true,
+    "colors": [
+      "black"
+    ],
+    "images": [
+      "/images/products/trunk-mat/1",
+      "/images/products/trunk-mat/2",
+      "/images/products/trunk-mat/3",
+      "/images/products/trunk-mat/4"
+    ],
+    "video": "/videos/products/trunk-mat.mp4",
+    "name": {
+      "hy": "100% TPE բեռնախցիկի գորգ",
+      "en": "100% TPE trunk mat",
+      "ru": "Коврик в багажник из 100% TPE"
+    },
+    "description": {
+      "hy": "100% TPE նյութից բեռնախցիկի գորգ՝ ճշգրիտ ձևով, ըստ մեքենայի մոդելի։ Ի տարբերություն սովորական ռեզինի՝ TPE-ն չի կարծրանում ցրտին, չի ճաքում և հոտ չի արձակում։ Ջրակայուն է և հեշտությամբ մաքրվում։",
+      "en": "A 100% TPE trunk mat, molded to the exact shape of your car. Unlike standard rubber, TPE won't stiffen or crack in the cold and has no odour. Waterproof and easy to wipe clean.",
+      "ru": "Коврик в багажник из 100% TPE, повторяющий точную форму багажника. В отличие от обычной резины, TPE не твердеет и не трескается на морозе и не имеет запаха. Водонепроницаемый, легко моется."
+    },
+    "featured": true
+  },
+  {
+    "id": "floor-mat",
+    "slug": "tpe-floor-mats",
+    "category": "interior",
+    "models": [
+      "SL03",
+      "S05",
+      "S07",
+      "NEVO_Q05"
+    ],
+    "price": null,
+    "priceOnRequest": true,
+    "status": "coming_soon",
+    "freeInstallation": false,
+    "isNew": true,
+    "colors": [
+      "black"
+    ],
+    "images": [
+      "/images/products/floor-mat/1",
+      "/images/products/floor-mat/2"
+    ],
+    "name": {
+      "hy": "100% TPE հատակի գորգեր",
+      "en": "100% TPE floor mats",
+      "ru": "Коврики в салон из 100% TPE"
+    },
+    "description": {
+      "hy": "100% TPE նյութից հատակի գորգերի հավաքածու՝ առջևի և հետևի համար։ Ռելիեֆ մակերեսը չի սահում, իսկ TPE-ն, ի տարբերություն սովորական ռեզինի, չի ճաքում ցրտին և հեշտությամբ մաքրվում է ջրով։",
+      "en": "A 100% TPE floor mat set for the front and rear. The textured surface won't slip, and unlike standard rubber, TPE won't crack in the cold and wipes clean with water.",
+      "ru": "Комплект ковриков в салон из 100% TPE — перед и зад. Рельефная поверхность не скользит, а TPE, в отличие от обычной резины, не трескается на морозе и легко моется водой."
+    },
+    "featured": true
   }
 ]

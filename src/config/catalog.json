@@ -5,6 +5,9 @@
     { "id": "S05", "name": "Deepal S05", "type": "suv" },
     { "id": "S07", "name": "Deepal S07", "type": "suv" },
     { "id": "S09", "name": "Deepal S09", "type": "suv" },
+    { "id": "L07", "name": "Deepal L07", "type": "sedan" },
+    { "id": "NEVO_Q05", "name": "Changan Nevo Q05", "type": "suv" },
+    { "id": "EZ6", "name": "Mazda EZ-6", "type": "sedan" },
     { "id": "OTHER", "name": "Other EV / Hybrid", "type": "other" }
   ],
   "categories": ["exterior", "lighting", "interior", "comfort", "protection", "maintenance"],

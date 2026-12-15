@@ -66,8 +66,16 @@ export const PRODUCTS = {
     ],
   },
   'deepal-letter': {
-    folder: 'Deepal Letter',
-    photos: [{ file: 'Screenshot 2026-11-28 at 16.46.44.png', pad: true }],
+    folder: 'Deepal Letter/Photos',
+    photos: [{ file: 'DeepalLetter_DEEPAL_chrome_real.png', pad: true }, 'DeepalLetter_sport-and-classic.jpg'],
+  },
+  'trunk-mat': {
+    folder: 'TPE Mat/Trunk Mats',
+    photos: ['TPE_trunk_mat_Deepal_S07.jpg', 'TPE_trunk_mat_Deepal_S05.jpg', 'TPE_trunk_mat_Changan_Nevo_Q05.jpg', 'TPE_trunk_mat_Deepal_SL03_L07.jpg'],
+  },
+  'floor-mat': {
+    folder: 'TPE Mat/Floor Mats',
+    photos: ['TPE_floor_mats.jpg', 'TPE_floor_mat_features.jpg'],
   },
   'window-button-covers': {
     folder: 'Silicon set window btns',
@@ -197,7 +205,8 @@ export const LOGO = 'main-2.jpg'
 
 /** Videos: destination in /public → source (relative to SOURCE) */
 export const VIDEOS = {
-  'videos/hero.mp4': 'deepal_logo_glow_12s.mp4',
-  'videos/gallery/follow.mp4': 'evstyle_follow_16s.mp4',
-  'videos/gallery/logo-glow.mp4': 'products/Light Emblem/kijaki-h264-hd.mp4',
+  'videos/hero.mp4': '02 Content/Videos/deepal_logo_glow_12s.mp4',
+  'videos/gallery/follow.mp4': '02 Content/Videos/evstyle_follow_16s_music.mp4',
+  'videos/gallery/logo-glow.mp4': '01 Products/Light Emblem/Videos/LightEmblem_glow_12s.mp4',
+  'videos/products/trunk-mat.mp4': '01 Products/TPE Mat/Trunk Mats/Video/38C0JhKpKxmSkygg85T.mp4',
 }

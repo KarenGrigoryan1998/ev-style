@@ -33,7 +33,8 @@
   "badges": {
     "preorder": "Sale −{{percent}}%",
     "freeInstallation": "Free installation",
-    "new": "New"
+    "new": "New",
+    "comingSoon": "Coming soon"
   },
   "colors": {
     "label": "Colours",
@@ -227,6 +228,7 @@
   "product": {
     "compatibleModels": "Compatible models",
     "deliveryPreorder": "Pre-order — about {{weeks}} weeks, {{percent}}% off",
+    "deliveryComingSoon": "Coming soon — follow us for updates",
     "freeDelivery": "Free delivery in Arabkir, in Yerevan from {{freeFrom}}",
     "related": "You may also like",
     "video": "Video",
