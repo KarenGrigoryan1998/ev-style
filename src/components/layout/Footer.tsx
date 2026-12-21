@@ -1,3 +1,4 @@
+import { MapPin, Phone } from 'lucide-react'
 import { Logo } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { NAV, NavEntry } from './Header'
@@ -7,7 +8,7 @@ import { site } from '@/config/site'
 import { setConsent, trackingEnabled } from '@/lib/analytics'
 
 export function Footer() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   return (
     <footer className="relative border-t border-white/[0.06] bg-night-950">
       <div className="glow-line absolute inset-x-0 top-0 h-px opacity-40" aria-hidden />
@@ -15,6 +16,26 @@ export function Footer() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-mist-500">{t('footer.tagline')}</p>
+          {/* NAP (name/address/phone) — helps local SEO and matches the business's Google Business Profile */}
+          <address className="mt-4 space-y-1.5 text-sm not-italic text-mist-500">
+            <p className="flex items-start gap-2">
+              <MapPin size={15} className="mt-0.5 shrink-0" aria-hidden />
+              {site.GOOGLE_MAPS_URL ? (
+                <a href={site.GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                  {site.location.address[lang]}
+                </a>
+              ) : (
+                site.location.address[lang]
+              )}
+            </p>
+            <p className="flex items-center gap-2">
+              <Phone size={15} className="shrink-0" aria-hidden />
+              <a href={`tel:${site.contacts.phone}`} className="hover:text-white hover:underline">
+                {site.contacts.phoneDisplay}
+              </a>
+            </p>
+            <p className="pl-[23px]">{site.hours[lang]}</p>
+          </address>
           <SocialLinks className="mt-6" />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-1">

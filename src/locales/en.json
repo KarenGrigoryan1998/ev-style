@@ -188,6 +188,12 @@
       }
     }
   },
+  "seoIntro": {
+    "heading": "EVStyle Armenia — accessories for electric cars",
+    "text": "EVStyle Armenia offers EV accessories in Armenia — electric and hybrid car accessories in Yerevan and across the country. Our range includes Deepal accessories for the SL03, S05, S07 and other models, as well as accessories for Changan and other electric cars. Every product comes with real photos and a clear description, so you know exactly what you're ordering. Products ship directly from vetted factories in China, with {{percent}}% off on pre-order. Delivery within the Arabkir district of Yerevan is free; elsewhere in Yerevan it's free for orders from {{freeFrom}}. Our lineup keeps growing with new models and products, so every EV and hybrid owner in Armenia can find the right accessories for their car.",
+    "more": "Read more",
+    "less": "Show less"
+  },
   "follow": {
     "eyebrow": "Stay in touch",
     "title": "Follow us",
@@ -210,7 +216,7 @@
   "footer": {
     "tagline": "Accessories for Deepal and other electric and hybrid cars in Armenia.",
     "rights": "All rights reserved.",
-    "disclaimer": "Deepal and Changan are trademarks of their respective owners. EVStyle is not an official dealer."
+    "disclaimer": "Deepal, Changan and BYD are trademarks of their respective owners. EVStyle is not an official dealer."
   },
   "consent": {
     "title": "Cookies",

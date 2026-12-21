@@ -10,6 +10,7 @@ import { Reviews } from '@/components/sections/Reviews'
 import { FAQ } from '@/components/sections/FAQ'
 import { FollowUs } from '@/components/sections/FollowUs'
 import { Contact } from '@/components/sections/Contact'
+import { SeoIntro } from '@/components/sections/SeoIntro'
 import { useLang } from '@/hooks/useLang'
 import { useFaqItems } from '@/hooks/useFaqItems'
 import { storeJsonLd, faqJsonLd } from '@/lib/seo'
@@ -50,6 +51,7 @@ export default function Home() {
       <FAQ />
       <FollowUs />
       <Contact />
+      <SeoIntro />
     </>
   )
 }

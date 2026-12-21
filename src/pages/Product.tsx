@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft, Clock, Expand, Hourglass, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
 import { Seo } from '@/components/layout/Seo'
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { ProductImage } from '@/components/product/ProductImage'
 import { ImageLightbox } from '@/components/product/ImageLightbox'
 import { ProductBadges } from '@/components/product/ProductBadges'
@@ -18,7 +19,7 @@ import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
 import { getProductBySlug, getRelatedProducts, imgSrc } from '@/lib/products'
 import { formatProductPrice } from '@/lib/formatPrice'
-import { productJsonLd } from '@/lib/seo'
+import { productJsonLd, breadcrumbJsonLd } from '@/lib/seo'
 import { productParams, track } from '@/lib/analytics'
 import NotFound from './NotFound'
 
@@ -45,6 +46,7 @@ export default function Product() {
   const price = formatProductPrice(product)
   const related = getRelatedProducts(product)
   const thumbs = product.images
+  const crumbs = [{ name: t('common.home'), path: '/' }, { name: t('catalog.title'), path: '/catalog' }, { name }]
 
   return (
     <div className="pb-20 pt-24 sm:pt-28">
@@ -54,9 +56,16 @@ export default function Product() {
         path={`/product/${product.slug}`}
         image={product.images[0] ? `/images/share/${product.id}.jpg` : undefined}
         imageSize={product.images[0] ? { width: 1200, height: 1200 } : undefined}
-        jsonLd={productJsonLd(product, lang)}
+        jsonLd={[
+          productJsonLd(product, lang),
+          breadcrumbJsonLd(
+            lang,
+            crumbs.map((c) => ({ name: c.name, path: c.path })),
+          ),
+        ]}
       />
       <div className="container">
+        <Breadcrumbs items={crumbs} className="mb-4" />
         <Link to={to('/') + '#products'} className="mb-6 inline-flex items-center gap-1 text-sm text-mist-400 hover:text-white">
           <ChevronLeft size={16} aria-hidden /> {t('common.back')}
         </Link>
@@ -143,8 +152,13 @@ export default function Product() {
                 <p className="mb-2 text-xs uppercase tracking-wider text-mist-500">{t('product.compatibleModels')}</p>
                 <ul className="flex flex-wrap gap-2">
                   {product.models.map((m) => (
-                    <li key={m} className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-mist-300">
-                      {modelName(m)}
+                    <li key={m}>
+                      <Link
+                        to={to(`/catalog/${m.toLowerCase()}`)}
+                        className="block rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-mist-300 transition-colors hover:border-ev/40 hover:text-ev"
+                      >
+                        {modelName(m)}
+                      </Link>
                     </li>
                   ))}
                 </ul>
