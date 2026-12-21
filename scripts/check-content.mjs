@@ -15,6 +15,7 @@ const LANGS = ['hy', 'en', 'ru']
 const read = (p) => JSON.parse(fs.readFileSync(path.resolve(p), 'utf8'))
 const products = read('src/data/products.json')
 const catalog = read('src/config/catalog.json')
+const brands = read('src/config/brands.json')
 const locales = Object.fromEntries(LANGS.map((l) => [l, read(`src/locales/${l}.json`)]))
 const reviews = read('src/data/reviews.json')
 
@@ -66,6 +67,16 @@ for (const [i, p] of products.entries()) {
 }
 const featured = products.filter((p) => p.featured && !p.hidden).length
 if (featured % 4 !== 0) warnOnce(`${featured} products have "featured": true — a multiple of 4 gives even rows on the home page`)
+
+// ── brands ────────────────────────────────────────────────
+const seenBrandIds = new Set()
+for (const b of brands.brands) {
+  if (!b.id || !/^[a-z0-9-]+$/.test(b.id)) err(`brands.json → ${b.id ?? '?'}: "id" must be lowercase letters, numbers and dashes`)
+  if (seenBrandIds.has(b.id)) err(`brands.json → ${b.id}: duplicate id`)
+  seenBrandIds.add(b.id)
+  if (!b.models?.length) err(`brands.json → ${b.id}: "models" must list at least one model`)
+  if (b.published) for (const m of b.models ?? []) if (!modelIds.has(m)) err(`brands.json → ${b.id}: unknown model "${m}" (allowed: ${[...modelIds].join(', ')})`)
+}
 
 // ── reviews ───────────────────────────────────────────────
 for (const r of reviews) if (!r.placeholder && !hasText(r.text)) err(`reviews.json → ${r.id}: text missing in ${missingLangs(r.text)}`)

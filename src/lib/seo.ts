@@ -1,4 +1,5 @@
 import { site } from '@/config/site'
+import { findModel } from '@/config/catalog'
 import { LANGS, localizedPath } from './i18n'
 import { imgSrc } from './products'
 import type { Lang, Product } from './types'
@@ -20,7 +21,7 @@ export const OG_LOCALE: Record<Lang, string> = { hy: 'hy_AM', en: 'en_US', ru: '
 
 /** schema.org Store / LocalBusiness */
 export function storeJsonLd(lang: Lang) {
-  const sameAs = [site.social.facebook.url, site.social.instagram.url, site.social.tiktok.url]
+  const sameAs = [site.social.facebook.url, site.social.instagram.url, site.social.tiktok.url, ...(site.GOOGLE_MAPS_URL ? [site.GOOGLE_MAPS_URL] : [])]
   return {
     '@context': 'https://schema.org',
     '@type': 'AutoPartsStore',
@@ -36,6 +37,7 @@ export function storeJsonLd(lang: Lang) {
       '@type': 'PostalAddress',
       streetAddress: site.location.address.en,
       addressLocality: site.location.city,
+      postalCode: site.location.postalCode,
       addressCountry: site.location.country,
     },
     ...(site.location.coordinates
@@ -64,6 +66,7 @@ export function productJsonLd(p: Product, lang: Lang) {
     category: p.category,
     brand: { '@type': 'Brand', name: site.brand },
     image: p.images.map((i) => abs(imgSrc(i, 1440))),
+    isAccessoryOrSparePartFor: p.models.map((m) => ({ '@type': 'Product', name: findModel(m)?.name ?? m })),
     url,
   }
   if (site.commerce.showPrices && !p.priceOnRequest && p.price != null) {
@@ -78,4 +81,31 @@ export function productJsonLd(p: Product, lang: Lang) {
     }
   }
   return data
+}
+
+/** schema.org BreadcrumbList — `crumbs` is [{ name, path }], path language-neutral like '/catalog/s07' (last item needs no path) */
+export function breadcrumbJsonLd(lang: Lang, crumbs: { name: string; path?: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      ...(c.path ? { item: abs(localizedPath(lang, c.path)) } : {}),
+    })),
+  }
+}
+
+/** schema.org FAQPage — only for FAQ content that is also visible on the page (not hidden-only JSON-LD) */
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: it.a },
+    })),
+  }
 }

@@ -34,6 +34,7 @@ export const site = {
   location: {
     city: 'Yerevan',
     country: 'AM',
+    postalCode: '0033',
     /** Street address per language */
     address: {
       hy: 'Հակոբ Հակոբյան 8 (Մերգելյանի ինստիտուտի մոտ), Երևան',
@@ -45,6 +46,12 @@ export const site = {
     /** What the map searches for */
     mapQuery: 'Hakob Hakobyan 8, Yerevan',
   },
+
+  /**
+   * TODO: paste the real "Google Maps" share link from the Google Business Profile
+   * (Business Profile → Share → Google Maps link). Used in storeJsonLd's sameAs and the footer.
+   */
+  GOOGLE_MAPS_URL: '',
 
   hours: {
     hy: 'Ամեն օր՝ 10:00–23:00',

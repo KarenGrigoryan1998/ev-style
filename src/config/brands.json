@@ -1,0 +1,8 @@
+{
+  "$comment": "Car brand hubs (/brand/:id). `models` references ids in catalog.json. `published: false` keeps a brand out of routes/sitemap/nav until it's ready — see SEO_CHANGES.md for how to add a new brand (e.g. BYD).",
+  "brands": [
+    { "id": "deepal", "name": "Deepal", "models": ["SL03", "S05", "S07", "S09", "L07"], "published": true },
+    { "id": "changan", "name": "Changan", "models": ["NEVO_Q05"], "published": true },
+    { "id": "byd", "name": "BYD", "models": ["SONG_PLUS", "ATTO_3", "SEAL", "HAN"], "published": false }
+  ]
+}
