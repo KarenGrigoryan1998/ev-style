@@ -41,9 +41,12 @@ export function ProductCard({ product, model }: Props) {
 
       <div className="flex flex-1 flex-col gap-2.5 p-3 sm:gap-3 sm:p-5">
         <div className="flex flex-wrap gap-1" aria-label={t('products.compatible')}>
-          {product.models.map((m) => (
+          {product.models.slice(0, 3).map((m) => (
             <Chip key={m}>{modelName(m, true)}</Chip>
           ))}
+          {product.models.length > 3 && (
+            <Chip title={product.models.slice(3).map((m) => modelName(m)).join(', ')}>+{product.models.length - 3}</Chip>
+          )}
         </div>
 
         <h3 className="text-sm font-semibold leading-snug text-white sm:text-base">
@@ -67,7 +70,8 @@ export function ProductCard({ product, model }: Props) {
               className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-mist-300 transition-colors hover:border-ev/40 hover:bg-ev/10 hover:text-ev sm:text-sm"
             >
               <MessengerIcon size={14} className="shrink-0" />
-              {t('common.priceAsk')}
+              <span className="sm:hidden">{t('common.priceAskShort')}</span>
+              <span className="hidden sm:inline">{t('common.priceAsk')}</span>
             </ContactButton>
           )}
           <ColorDots colors={product.colors} />

@@ -13,6 +13,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { FAQ } from '@/components/sections/FAQ'
 import { ProductCard } from '@/components/product/ProductCard'
 import { MoreProductsNote } from '@/components/product/MoreProductsNote'
+import { ExpandableText } from '@/components/ui/ExpandableText'
 import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
 import { useFaqItems } from '@/hooks/useFaqItems'
@@ -100,7 +101,7 @@ export default function Catalog() {
           {model ? t('catalog.modelH1', { model: modelDisplayName }) : t('catalog.title')}
         </h1>
         <p className="mt-3 max-w-xl text-mist-400">{t('catalog.subtitle')}</p>
-        {model && <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-mist-300">{t('catalog.modelIntro', { model: modelDisplayName })}</p>}
+        {model && <ExpandableText text={t('catalog.modelIntro', { model: modelDisplayName })} className="mt-4 max-w-2xl" />}
 
         {brand && siblingModels.length > 0 && (
           <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -118,8 +119,6 @@ export default function Catalog() {
             ))}
           </div>
         )}
-
-        <MoreProductsNote placement="catalog" className="mt-6" />
 
         <div className="mt-8 space-y-4 rounded-2xl border border-white/[0.06] bg-night-850 p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -192,6 +191,8 @@ export default function Catalog() {
         ) : (
           <p className="card mt-4 p-8 text-center text-mist-300">{t('catalog.empty')}</p>
         )}
+
+        <MoreProductsNote placement="catalog" className="mt-10" />
 
         {model && <FAQ ids={MODEL_FAQ_IDS} vars={{ model: modelDisplayName }} inline className="mt-16 max-w-3xl" />}
       </div>

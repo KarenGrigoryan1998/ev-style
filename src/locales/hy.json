@@ -29,6 +29,7 @@
     "onlineStore": "Առցանց խանութ · Հայաստան",
     "language": "Լեզու",
     "priceAsk": "Հարցնել գինը",
+    "priceAskShort": "Գինը",
     "socials": "Մեր էջերը",
     "writeUs": "Գրել մեզ",
     "orderMessenger": "Պատվիրել Messenger-ով",
@@ -255,7 +256,7 @@
   },
   "product": {
     "compatibleModels": "Համատեղելի մոդելներ",
-    "deliveryPreorder": "Նախապատվեր՝ մոտ {{weeks}} շաբաթ, {{percent}}% զեղչ",
+    "deliveryPreorder": "Առկայությունը ճշտեք մեզ մոտ․ առկա ապրանքները՝ {{days}} օրում, իսկ նախապատվերով՝ {{percent}}% զեղչով",
     "deliveryComingSoon": "Շուտով կլինի առկա մեր մոտ՝ հետևեք թարմացումներին",
     "freeDelivery": "Անվճար առաքում Արաբկիրում, Երևանում՝ {{freeFrom}}-ից",
     "related": "Ձեզ կարող է հետաքրքրել նաև",

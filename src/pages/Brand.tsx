@@ -1,9 +1,10 @@
-/** Brand hub (/brand/:brand) — short intro, models with a representative photo each, and top products across the brand. */
+/** Brand hub (/brand/:brand) — short intro, its models (with product counts), and top products across the brand. */
 import { Link, useParams } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { Seo } from '@/components/layout/Seo'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { ProductCard } from '@/components/product/ProductCard'
-import { ProductImage } from '@/components/product/ProductImage'
+import { ExpandableText } from '@/components/ui/ExpandableText'
 import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
 import { findBrand } from '@/config/brands'
@@ -38,25 +39,24 @@ export default function Brand() {
       <div className="container">
         <Breadcrumbs items={crumbs} className="mb-4" />
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{t('brand.h1', { brand: brand.name })}</h1>
-        <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-mist-300">{t('brand.intro', { brand: brand.name })}</p>
+        <ExpandableText text={t('brand.intro', { brand: brand.name })} className="mt-4 max-w-2xl" />
 
-        <h2 className="mt-12 text-xl font-bold text-white">{t('brand.modelsTitle')}</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+        <h2 className="mt-10 text-xl font-bold text-white">{t('brand.modelsTitle')}</h2>
+        {/* Text cards, not photos: most products fit several models, so a "sample photo" per model ends up identical across tiles */}
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
           {brand.models.map((m) => {
-            const sample = products.find((p) => p.models.includes(m))
+            const count = products.filter((p) => p.models.includes(m)).length
             return (
               <li key={m}>
                 <Link
                   to={to(`/catalog/${m.toLowerCase()}`)}
-                  className="group block overflow-hidden rounded-2xl border border-white/[0.06] bg-night-850 transition-colors hover:border-ev/30"
+                  className="group flex h-full items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-night-850 p-4 transition-colors hover:border-ev/40"
                 >
-                  <ProductImage
-                    base={sample?.images[0]}
-                    alt={modelName(m)}
-                    className="aspect-square transition-transform duration-500 group-hover:scale-[1.03]"
-                    placeholderText={t('products.noPhoto')}
-                  />
-                  <p className="p-3 text-sm font-semibold text-white">{modelName(m)}</p>
+                  <span>
+                    <span className="block font-semibold text-white">{modelName(m)}</span>
+                    <span className="mt-0.5 block text-sm text-mist-500">{t('catalog.results', { count })}</span>
+                  </span>
+                  <ArrowRight size={18} className="shrink-0 text-mist-500 transition-all group-hover:translate-x-0.5 group-hover:text-ev" aria-hidden />
                 </Link>
               </li>
             )

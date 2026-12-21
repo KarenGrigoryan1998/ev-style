@@ -22,15 +22,21 @@ export function HowToOrder() {
           <div className="pointer-events-none absolute left-[12%] right-[12%] top-[2.6rem] hidden h-px bg-gradient-to-r from-ev/0 via-ev/40 to-ev/0 lg:block" aria-hidden />
           {STEPS.map(({ key, Icon }, i) => (
             <Reveal as="li" key={key} delay={i * 0.08} className="relative">
-              <div className="card h-full p-6">
-                <div className="mb-5 flex items-center gap-3">
-                  <span className="relative grid h-12 w-12 place-items-center rounded-2xl border border-ev/30 bg-night-900 text-ev shadow-glow">
+              {/* Phones: compact row (icon left, text right). sm+: tall card as before */}
+              <div className="card flex h-full gap-4 p-4 sm:block sm:p-6">
+                <div className="flex shrink-0 items-center gap-3 self-start sm:mb-5">
+                  <span className="relative grid h-11 w-11 place-items-center rounded-2xl border border-ev/30 bg-night-900 text-ev shadow-glow sm:h-12 sm:w-12">
                     <Icon size={22} aria-hidden />
                   </span>
-                  <span className="text-4xl font-black text-white/[0.06]">0{i + 1}</span>
+                  <span className="hidden text-4xl font-black text-white/[0.06] sm:inline">0{i + 1}</span>
                 </div>
-                <h3 className="text-lg font-semibold text-white">{t(`howTo.steps.${key}.title`)}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-mist-400">{t(`howTo.steps.${key}.text`)}</p>
+                <div>
+                  <h3 className="text-base font-semibold text-white sm:text-lg">
+                    <span className="text-ev sm:hidden">{i + 1}. </span>
+                    {t(`howTo.steps.${key}.title`)}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-mist-400 sm:mt-2 sm:text-[15px]">{t(`howTo.steps.${key}.text`)}</p>
+                </div>
               </div>
             </Reveal>
           ))}

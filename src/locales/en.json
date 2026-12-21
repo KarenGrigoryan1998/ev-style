@@ -29,6 +29,7 @@
     "onlineStore": "Online store · Armenia",
     "language": "Language",
     "priceAsk": "Ask the price",
+    "priceAskShort": "Price",
     "socials": "Our pages",
     "writeUs": "Message us",
     "orderMessenger": "Order via Messenger",
@@ -255,7 +256,7 @@
   },
   "product": {
     "compatibleModels": "Compatible models",
-    "deliveryPreorder": "Pre-order — about {{weeks}} weeks, {{percent}}% off",
+    "deliveryPreorder": "Ask us about availability — in-stock items are delivered in {{days}} days, or pre-order with {{percent}}% off",
     "deliveryComingSoon": "Coming soon — follow us for updates",
     "freeDelivery": "Free delivery in Arabkir, in Yerevan from {{freeFrom}}",
     "related": "You may also like",

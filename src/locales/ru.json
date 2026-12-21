@@ -29,6 +29,7 @@
     "onlineStore": "Онлайн-магазин · Армения",
     "language": "Язык",
     "priceAsk": "Узнать цену",
+    "priceAskShort": "Цена",
     "socials": "Наши страницы",
     "writeUs": "Написать нам",
     "orderMessenger": "Заказать в Messenger",
@@ -255,7 +256,7 @@
   },
   "product": {
     "compatibleModels": "Совместимые модели",
-    "deliveryPreorder": "Под заказ — около {{weeks}} недель, скидка {{percent}}%",
+    "deliveryPreorder": "Уточните наличие у нас — товары в наличии доставляем за {{days}} дня, а при предзаказе — скидка {{percent}}%",
     "deliveryComingSoon": "Скоро будет в наличии — следите за обновлениями",
     "freeDelivery": "Бесплатная доставка в Арабкире, по Еревану — от {{freeFrom}}",
     "related": "Вам может понравиться",

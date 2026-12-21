@@ -4,7 +4,7 @@
  */
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ChevronLeft, Clock, Expand, Hourglass, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
+import { Expand, Hourglass, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
 import { Seo } from '@/components/layout/Seo'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { ProductImage } from '@/components/product/ProductImage'
@@ -66,10 +66,7 @@ export default function Product() {
         ]}
       />
       <div className="container">
-        <Breadcrumbs items={crumbs} className="mb-4" />
-        <Link to={to('/') + '#products'} className="mb-6 inline-flex items-center gap-1 text-sm text-mist-400 hover:text-white">
-          <ChevronLeft size={16} aria-hidden /> {t('common.back')}
-        </Link>
+        <Breadcrumbs items={crumbs} className="mb-6" />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Gallery */}
@@ -143,7 +140,8 @@ export default function Product() {
                 className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-base font-medium text-mist-300 transition-colors hover:border-ev/40 hover:bg-ev/10 hover:text-ev"
               >
                 <MessengerIcon size={18} />
-                {t('common.priceAsk')}
+                <span className="sm:hidden">{t('common.priceAskShort')}</span>
+                <span className="hidden sm:inline">{t('common.priceAsk')}</span>
               </ContactButton>
             )}
             <p className="mt-5 text-pretty leading-relaxed text-mist-300">{product.description[lang]}</p>
@@ -209,9 +207,7 @@ export default function Product() {
 
             <ul className="card mt-8 space-y-3 p-5 text-sm text-mist-300">
               <li className="flex gap-3">
-                {product.status === 'preorder' ? (
-                  <Clock size={18} className="shrink-0 text-amber-300" aria-hidden />
-                ) : product.status === 'coming_soon' ? (
+                {product.status === 'coming_soon' ? (
                   <Hourglass size={18} className="shrink-0 text-sky-300" aria-hidden />
                 ) : (
                   <Zap size={18} className="shrink-0 text-ev" aria-hidden />
