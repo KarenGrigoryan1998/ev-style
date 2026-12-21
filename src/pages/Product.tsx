@@ -52,7 +52,7 @@ export default function Product() {
   return (
     <div className="pb-20 pt-24 sm:pt-28">
       <Seo
-        title={`${name} — EVStyle Armenia`}
+        title={`${name} | EVStyle`}
         description={product.description[lang]}
         path={`/product/${product.slug}`}
         image={product.images[0] ? `/images/share/${product.id}.jpg` : undefined}

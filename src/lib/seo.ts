@@ -17,6 +17,14 @@ export function alternates(path: string) {
 export const canonical = (lang: Lang, path: string) => abs(localizedPath(lang, path))
 export const absoluteUrl = abs
 
+/** Shortens to `max` chars at a word boundary (for <meta name="description">, which some product texts exceed) */
+export function truncate(text: string, max: number): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  const lastSpace = cut.lastIndexOf(' ')
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : cut.length)}…`
+}
+
 export const OG_LOCALE: Record<Lang, string> = { hy: 'hy_AM', en: 'en_US', ru: 'ru_RU' }
 
 /** schema.org Store / LocalBusiness */
