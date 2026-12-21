@@ -4,6 +4,7 @@ import type { Product } from '@/lib/types'
 import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
 import { formatProductPrice } from '@/lib/formatPrice'
+import { productAlt } from '@/lib/products'
 import { ProductImage } from './ProductImage'
 import { ProductBadges } from './ProductBadges'
 import { ColorDots } from './ColorDots'
@@ -30,7 +31,7 @@ export function ProductCard({ product, model }: Props) {
       <Link to={detailsUrl} className="relative block" tabIndex={-1} aria-hidden>
         <ProductImage
           base={product.images[0]}
-          alt={name}
+          alt={productAlt(product, lang)}
           className="aspect-square transition-transform duration-700 group-hover:scale-[1.04]"
           placeholderText={t('products.noPhoto')}
         />

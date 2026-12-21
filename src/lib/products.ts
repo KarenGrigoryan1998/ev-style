@@ -5,8 +5,8 @@
  */
 import productsData from '@/data/products.json'
 import reviewsData from '@/data/reviews.json'
-import type { Product, Review } from './types'
-import type { ModelId } from '@/config/catalog'
+import type { Product, Review, Lang } from './types'
+import { findModel, type ModelId } from '@/config/catalog'
 
 const products = (productsData as unknown as Product[]).filter((p) => !p.hidden)
 const reviews = reviewsData as unknown as Review[]
@@ -23,6 +23,14 @@ export const getRelatedProducts = (p: Product, limit = 4): Product[] =>
     .slice(0, limit)
 const score = (x: Product, p: Product) =>
   (x.category === p.category ? 2 : 0) + x.models.filter((m) => p.models.includes(m)).length * 0.5
+
+/** Descriptive image alt text, e.g. "Deepal S07 radiator mesh installed" — falls back to just the name when no specific model applies */
+export function productAlt(p: Product, lang: Lang, suffix?: string): string {
+  const model = p.models.find((m) => m !== 'OTHER')
+  const modelLabel = model ? findModel(model)?.name : undefined
+  const base = modelLabel ? `${modelLabel} ${p.name[lang]}` : p.name[lang]
+  return suffix ? `${base} ${suffix}` : base
+}
 
 /** Real reviews only — entries with "placeholder": true are never shown */
 export const getReviews = (): Review[] => reviews.filter((r) => !r.placeholder)

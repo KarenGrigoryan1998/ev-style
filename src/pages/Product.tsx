@@ -17,7 +17,7 @@ import { MessengerIcon, WhatsAppIcon } from '@/components/ui/BrandIcons'
 import { ContactButton } from '@/components/ui/ContactButton'
 import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
-import { getProductBySlug, getRelatedProducts, imgSrc } from '@/lib/products'
+import { getProductBySlug, getRelatedProducts, imgSrc, productAlt } from '@/lib/products'
 import { formatProductPrice } from '@/lib/formatPrice'
 import { productJsonLd, breadcrumbJsonLd } from '@/lib/seo'
 import { productParams, track } from '@/lib/analytics'
@@ -40,6 +40,7 @@ export default function Product() {
   if (!product) return <NotFound />
 
   const name = product.name[lang]
+  const alt = productAlt(product, lang)
   const variant = product.variants?.find((v) => v.id === variantId)
   /** Name used in the order message — includes the chosen type */
   const orderName = variant ? `${name} — ${variant.name[lang]}` : name
@@ -83,7 +84,7 @@ export default function Product() {
                   aria-label={t('product.zoom')}
                   className="block w-full"
                 >
-                  <ProductImage base={thumbs[active]} alt={name} priority className="aspect-square" sizes="(min-width:1024px) 50vw, 100vw" placeholderText={t('products.noPhoto')} />
+                  <ProductImage base={thumbs[active]} alt={alt} priority className="aspect-square" sizes="(min-width:1024px) 50vw, 100vw" placeholderText={t('products.noPhoto')} />
                   {thumbs[active] && (
                     <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-night-950/70 text-white backdrop-blur">
                       <Expand size={18} aria-hidden />
@@ -94,7 +95,7 @@ export default function Product() {
               <ProductBadges product={product} className="absolute left-4 top-4" />
             </div>
             {lightboxOpen && thumbs.length > 0 && (
-              <ImageLightbox images={thumbs} index={active} alt={name} onClose={() => setLightboxOpen(false)} onChange={setActive} />
+              <ImageLightbox images={thumbs} index={active} alt={alt} onClose={() => setLightboxOpen(false)} onChange={setActive} />
             )}
             {(thumbs.length > 1 || product.video) && (
               <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
