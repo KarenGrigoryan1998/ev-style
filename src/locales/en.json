@@ -172,6 +172,14 @@
       "returns": {
         "q": "Can I return or exchange?",
         "a": "If the item doesn't fit or has a manufacturing defect, write to us and we'll sort it out with an exchange or refund. The item must be unused and in its original packaging."
+      },
+      "officialDealer": {
+        "q": "Are you an official Deepal dealer?",
+        "a": "No, EVStyle is an independent accessories store, not an official dealer. Deepal and Changan are trademarks of their respective owners."
+      },
+      "modelFit": {
+        "q": "Do these accessories fit the {{model}}?",
+        "a": "Yes, the accessories on this page are selected specifically for the {{model}}. Since models are updated yearly, send us your car's exact year so we can confirm the right fit before you order."
       }
     }
   },

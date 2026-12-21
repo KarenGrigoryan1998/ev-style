@@ -11,11 +11,15 @@ import { FAQ } from '@/components/sections/FAQ'
 import { FollowUs } from '@/components/sections/FollowUs'
 import { Contact } from '@/components/sections/Contact'
 import { useLang } from '@/hooks/useLang'
-import { storeJsonLd } from '@/lib/seo'
+import { useFaqItems } from '@/hooks/useFaqItems'
+import { storeJsonLd, faqJsonLd } from '@/lib/seo'
+import faqIds from '@/data/faq.json'
 
 export default function Home() {
   const { t, lang } = useLang()
   const { hash } = useLocation()
+  // Same ids the visible <FAQ /> section renders below — JSON-LD must match what's on the page
+  const faqItems = useFaqItems(faqIds as string[])
   // Arriving from another page with #section → scroll to it
   useEffect(() => {
     if (!hash) return
@@ -30,7 +34,7 @@ export default function Home() {
         title={t('meta.title')}
         description={t('meta.description')}
         path="/"
-        jsonLd={storeJsonLd(lang)}
+        jsonLd={[storeJsonLd(lang), faqJsonLd(faqItems.map((i) => ({ q: i.title, a: i.content })))]}
         preloadImage={{
           href: '/images/hero/poster-960.webp',
           srcSet: '/images/hero/poster-480.webp 480w, /images/hero/poster-960.webp 960w, /images/hero/poster-1440.webp 1440w',
