@@ -9,7 +9,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const dist = path.resolve('dist')
-const { render, MODELS, productSlugs } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
+const { render, MODELS, productSlugs, brandSlugs } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 // Keep an un-rendered copy as the fallback for unknown URLs (see vercel.json)
@@ -20,7 +20,13 @@ const langs = [
   { lang: 'en', prefix: '/en' },
   { lang: 'ru', prefix: '/ru' },
 ]
-const pages = ['/', '/catalog', ...MODELS.map((m) => `/catalog/${m.id.toLowerCase()}`), ...productSlugs().map((s) => `/product/${s}`)]
+const pages = [
+  '/',
+  '/catalog',
+  ...MODELS.map((m) => `/catalog/${m.id.toLowerCase()}`),
+  ...productSlugs().map((s) => `/product/${s}`),
+  ...brandSlugs().map((b) => `/brand/${b}`),
+]
 
 const stripDefaults = (html) =>
   html

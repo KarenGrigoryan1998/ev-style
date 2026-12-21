@@ -9,6 +9,7 @@ import type { Lang } from '@/lib/types'
 // Phase 2 pages are code-split so the landing page stays light
 const Catalog = lazy(() => import('@/pages/Catalog'))
 const Product = lazy(() => import('@/pages/Product'))
+const Brand = lazy(() => import('@/pages/Brand'))
 
 const PREFIXES: { path: string; lang: Lang }[] = [
   { path: '/', lang: 'hy' },
@@ -30,6 +31,7 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="catalog" element={<Catalog />} />
             <Route path="catalog/:model" element={<Catalog />} />
+            <Route path="brand/:brand" element={<Brand />} />
             <Route path="product/:slug" element={<Product />} />
             <Route path="*" element={<NotFound />} />
           </Route>

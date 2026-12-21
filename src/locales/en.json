@@ -3,7 +3,11 @@
     "title": "EVStyle Armenia — Deepal & other EV/hybrid car accessories in Armenia",
     "description": "Accessories for Deepal SL03, S05, S07 and other electric and hybrid cars. Pre-order with 10% off. Free delivery in Arabkir, in Yerevan from {{freeFrom}}.",
     "catalogTitle": "Catalogue — EVStyle Armenia",
-    "notFoundTitle": "Page not found — EVStyle Armenia"
+    "notFoundTitle": "Page not found — EVStyle Armenia",
+    "catalogModelTitle": "{{model}} accessories in Armenia | EVStyle",
+    "catalogModelDescription": "Accessories for the {{model}} with real photos. Delivery in Yerevan, pre-order from China with {{percent}}% off.",
+    "brandTitle": "{{brand}} accessories in Armenia | EVStyle",
+    "brandDescription": "{{brand}} car accessories in Armenia for the whole model lineup, with real photos and delivery in Yerevan."
   },
   "nav": {
     "products": "Products",
@@ -17,6 +21,7 @@
     "catalog": "Catalogue"
   },
   "common": {
+    "home": "Home",
     "order": "Order",
     "details": "Details",
     "call": "Call",
@@ -231,7 +236,16 @@
     "sortPriceAsc": "Price: low to high",
     "sortPriceDesc": "Price: high to low",
     "results": "{{count}} products",
-    "empty": "Nothing on the site matches these filters — but we may still have it or can order it. Message us."
+    "empty": "Nothing on the site matches these filters — but we may still have it or can order it. Message us.",
+    "modelH1": "{{model}} accessories in Armenia",
+    "modelIntro": "EVStyle carries accessories made for the {{model}} — interior and exterior pieces, each shown with real photos and a clear description. Products come from vetted factories in China, and pre-orders get {{percent}}% off (delivery usually takes about {{weeks}} weeks). Delivery within the Arabkir district of Yerevan is free, and elsewhere in Yerevan it's free for orders from {{freeFrom}}. Below you'll find every accessory currently available or on pre-order for the {{model}}.",
+    "otherModelsTitle": "Other {{brand}} models",
+    "backToBrand": "← All {{brand}} accessories"
+  },
+  "brand": {
+    "h1": "{{brand}} accessories in Armenia",
+    "modelsTitle": "Models",
+    "intro": "EVStyle carries accessories for {{brand}} cars across the whole model lineup, with real photos and descriptions. Products come from vetted factories in China, with {{percent}}% off on pre-order (usually about {{weeks}} weeks). Pick your {{brand}} model below to see the accessories available for it."
   },
   "product": {
     "compatibleModels": "Compatible models",

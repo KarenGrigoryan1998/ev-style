@@ -8,11 +8,13 @@ import i18n from './lib/i18n'
 import { getProducts } from './lib/products'
 import { site } from './config/site'
 import { MODELS } from './config/catalog'
+import { BRANDS } from './config/brands'
 import App from './App'
 import type { Lang } from './lib/types'
 
 export { site, MODELS }
 export const productSlugs = () => getProducts().map((p) => p.slug)
+export const brandSlugs = () => BRANDS.filter((b) => b.published).map((b) => b.id)
 
 export async function render(url: string, lang: Lang) {
   await i18n.changeLanguage(lang)

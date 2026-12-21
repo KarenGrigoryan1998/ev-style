@@ -3,16 +3,23 @@
  * so it can be linked from the landing page. Extend the design here when the catalogue grows.
  */
 import { useMemo, useState } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import { site } from '@/config/site'
 import { CATEGORIES, MODELS, findModel, type CategoryId, type ModelId } from '@/config/catalog'
+import { brandOfModel } from '@/config/brands'
 import { Seo } from '@/components/layout/Seo'
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
+import { FAQ } from '@/components/sections/FAQ'
 import { ProductCard } from '@/components/product/ProductCard'
 import { MoreProductsNote } from '@/components/product/MoreProductsNote'
 import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
+import { useFaqItems } from '@/hooks/useFaqItems'
 import { getProducts } from '@/lib/products'
+import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
+
+const MODEL_FAQ_IDS = ['modelFit', 'preorderTime', 'installation', 'deliveryPayment']
 
 type Sort = 'featured' | 'priceAsc' | 'priceDesc'
 
@@ -47,6 +54,17 @@ export default function Catalog() {
   const setModel = (id: ModelId | null) =>
     navigate(to(id ? `/catalog/${id.toLowerCase()}` : '/catalog'), { replace: true, preventScrollReset: true })
 
+  const modelDisplayName = model ? modelName(model) : ''
+  const brand = model ? brandOfModel(model) : undefined
+  const siblingModels = brand ? brand.models.filter((m) => m !== model) : []
+  const faqItems = useFaqItems(MODEL_FAQ_IDS, { model: modelDisplayName })
+
+  const crumbs = [
+    { name: t('common.home'), path: '/' },
+    brand ? { name: brand.name, path: `/brand/${brand.id}` } : { name: t('catalog.title'), path: '/catalog' },
+    ...(model ? [{ name: modelDisplayName }] : []),
+  ]
+
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
     const r = getProducts().filter(
@@ -64,13 +82,42 @@ export default function Catalog() {
 
   return (
     <div className="pb-20 pt-28 sm:pt-32">
-      <Seo title={t('meta.catalogTitle')} description={t('catalog.subtitle')} path={model ? `/catalog/${model.toLowerCase()}` : '/catalog'} />
+      <Seo
+        title={model ? t('meta.catalogModelTitle', { model: modelDisplayName }) : t('meta.catalogTitle')}
+        description={model ? t('meta.catalogModelDescription', { model: modelDisplayName }) : t('catalog.subtitle')}
+        path={model ? `/catalog/${model.toLowerCase()}` : '/catalog'}
+        jsonLd={[
+          breadcrumbJsonLd(
+            lang,
+            crumbs.map((c) => ({ name: c.name, path: c.path })),
+          ),
+          ...(model ? [faqJsonLd(faqItems.map((i) => ({ q: i.title, a: i.content })))] : []),
+        ]}
+      />
       <div className="container">
+        <Breadcrumbs items={crumbs} className="mb-4" />
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          {t('catalog.title')}
-          {model && <span className="text-gradient"> · {modelName(model)}</span>}
+          {model ? t('catalog.modelH1', { model: modelDisplayName }) : t('catalog.title')}
         </h1>
         <p className="mt-3 max-w-xl text-mist-400">{t('catalog.subtitle')}</p>
+        {model && <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-mist-300">{t('catalog.modelIntro', { model: modelDisplayName })}</p>}
+
+        {brand && siblingModels.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <Link to={to(`/brand/${brand.id}`)} className="text-sm font-medium text-ev hover:underline">
+              {t('catalog.backToBrand', { brand: brand.name })}
+            </Link>
+            {siblingModels.map((m) => (
+              <Link
+                key={m}
+                to={to(`/catalog/${m.toLowerCase()}`)}
+                className="rounded-full border border-white/[0.08] px-3 py-1 text-sm text-mist-300 transition-colors hover:border-ev/40 hover:text-ev"
+              >
+                {modelName(m)}
+              </Link>
+            ))}
+          </div>
+        )}
 
         <MoreProductsNote placement="catalog" className="mt-6" />
 
@@ -145,6 +192,8 @@ export default function Catalog() {
         ) : (
           <p className="card mt-4 p-8 text-center text-mist-300">{t('catalog.empty')}</p>
         )}
+
+        {model && <FAQ ids={MODEL_FAQ_IDS} vars={{ model: modelDisplayName }} inline className="mt-16 max-w-3xl" />}
       </div>
     </div>
   )
