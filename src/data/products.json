@@ -17,6 +17,10 @@
       "black",
       "silver"
     ],
+    "colorPhotos": {
+      "black": 5,
+      "silver": 2
+    },
     "images": [
       "/images/products/glowing-logo/1",
       "/images/products/glowing-logo/2",
@@ -35,6 +39,24 @@
       "en": "An illuminated front emblem for your Deepal. Lights up when the car is switched on and turns off with it — your car stands out instantly at night. Installed by an auto electrician in about 15–30 minutes.",
       "ru": "Светящаяся передняя эмблема для Deepal. Загорается при включении автомобиля и гаснет при выключении — ночью машина сразу выделяется. Установка у автоэлектрика, около 15–30 минут."
     },
+    "facts": [
+      {
+        "type": "works",
+        "text": {
+          "hy": "Միանում և անջատվում է մեքենայի հետ",
+          "en": "Turns on and off with the car",
+          "ru": "Включается и гаснет вместе с авто"
+        }
+      },
+      {
+        "type": "install",
+        "text": {
+          "hy": "Ավտոէլեկտրիկի մոտ, մոտ 15–30 րոպե",
+          "en": "By an auto electrician, about 15–30 min",
+          "ru": "У автоэлектрика, около 15–30 минут"
+        }
+      }
+    ],
     "featured": true
   },
   {
@@ -56,6 +78,11 @@
       "purple",
       "black"
     ],
+    "colorPhotos": {
+      "orange": 3,
+      "purple": 2,
+      "black": 6
+    },
     "images": [
       "/images/products/silicone-set/1",
       "/images/products/silicone-set/2",
@@ -75,6 +102,32 @@
       "en": "Full set of mats for the wireless charging pad, cup holders and storage trays — for the SL03, S05 and S07. Orange, purple and black (SL03). Non-slip, no rattling, easy to wash.",
       "ru": "Полный комплект ковриков для беспроводной зарядки, подстаканников и ниш — для SL03, S05 и S07. Оранжевый, фиолетовый и чёрный (SL03). Не скользят, не гремят, легко моются."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Սիլիկոն",
+          "en": "Silicone",
+          "ru": "Силикон"
+        }
+      },
+      {
+        "type": "set",
+        "text": {
+          "hy": "Լիցքավորման հարթակի, բաժակակալների և պահոցների ծածկեր",
+          "en": "Mats for the charging pad, cup holders and trays",
+          "ru": "Вставки для зарядки, подстаканников и ниш"
+        }
+      },
+      {
+        "type": "care",
+        "text": {
+          "hy": "Հեշտ լվացվում է",
+          "en": "Easy to wash",
+          "ru": "Легко моется"
+        }
+      }
+    ],
     "featured": true
   },
   {
@@ -85,6 +138,9 @@
       "S05",
       "S07"
     ],
+    "years": {
+      "S07": "2025–2026"
+    },
     "price": 45000,
     "priceOnRequest": false,
     "status": "preorder",
@@ -95,6 +151,10 @@
       "purple",
       "black"
     ],
+    "colorPhotos": {
+      "orange": 1,
+      "purple": 2
+    },
     "images": [
       "/images/products/leather-seat-set/1",
       "/images/products/leather-seat-set/2",
@@ -111,6 +171,24 @@
       "en": "Leather covers for front and rear seats — S05 and S07 (2025/2026). Orange, purple and black. Front-seats-only sets also available.",
       "ru": "Кожаные чехлы на передние и задние сиденья — S05 и S07 (2025/2026). Оранжевые, фиолетовые и чёрные. Есть комплекты только на передние сиденья."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Կաշի",
+          "en": "Leather",
+          "ru": "Кожа"
+        }
+      },
+      {
+        "type": "set",
+        "text": {
+          "hy": "Առջևի և հետևի նստատեղեր, կամ միայն առջևի 2-ը",
+          "en": "Front and rear seats, or the front 2 only",
+          "ru": "Передние и задние сиденья или только 2 передних"
+        }
+      }
+    ],
     "featured": true
   },
   {
@@ -135,6 +213,12 @@
       "purple",
       "grey"
     ],
+    "colorPhotos": {
+      "orange": 2,
+      "black": 4,
+      "purple": 1,
+      "grey": 5
+    },
     "images": [
       "/images/products/seat-cushions/1",
       "/images/products/seat-cushions/2",
@@ -186,6 +270,16 @@
       "en": "Protects the radiator from stones, insects and debris. Versions for S07 EV, S07 HEV, S05 and SL03 — price depends on the model. Installation is free.",
       "ru": "Защищает радиатор от камней, насекомых и мусора. Версии для S07 EV, S07 HEV, S05 и SL03 — цена зависит от модели. Установка бесплатно."
     },
+    "facts": [
+      {
+        "type": "versions",
+        "text": {
+          "hy": "S07 EV, S07 HEV, S05, SL03",
+          "en": "S07 EV, S07 HEV, S05, SL03",
+          "ru": "S07 EV, S07 HEV, S05, SL03"
+        }
+      }
+    ],
     "featured": true,
     "variants": [
       {
@@ -214,6 +308,10 @@
       "S05",
       "S07"
     ],
+    "years": {
+      "S05": "2024–2027",
+      "S07": "2025–2026"
+    },
     "price": 35000,
     "priceMax": 45000,
     "priceOnRequest": false,
@@ -225,6 +323,11 @@
       "purple",
       "black"
     ],
+    "colorPhotos": {
+      "orange": 2,
+      "purple": 1,
+      "black": 4
+    },
     "images": [
       "/images/products/trunk-cover/1",
       "/images/products/trunk-cover/2",
@@ -241,6 +344,16 @@
       "en": "Leather cover that hides the luggage area. For S05 2024–27 and S07 2025/2026. Orange, purple and black.",
       "ru": "Кожаная шторка, скрывающая багажник. Для S05 2024–27 и S07 2025/2026. Оранжевая, фиолетовая и чёрная."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Կաշի",
+          "en": "Leather",
+          "ru": "Кожа"
+        }
+      }
+    ],
     "featured": true
   },
   {
@@ -261,6 +374,10 @@
       "orange",
       "purple"
     ],
+    "colorPhotos": {
+      "orange": 1,
+      "purple": 2
+    },
     "images": [
       "/images/products/steering-cover/1",
       "/images/products/steering-cover/2",
@@ -307,6 +424,16 @@
       "en": "Cabin air filter in 2 types: Aromatherapy — the factory standard type, and Antibacterial with silver ions (Ag+) for extra protection against bacteria. Recommended to replace once a year or every 10–15 thousand km.",
       "ru": "Салонный фильтр в 2 вариантах: «Ароматерапия» — заводской стандартный тип, и «Антибактериальный» с ионами серебра (Ag+) — дополнительная защита от бактерий. Рекомендуется менять раз в год или каждые 10–15 тыс. км."
     },
+    "facts": [
+      {
+        "type": "replace",
+        "text": {
+          "hy": "Տարին մեկ կամ 10–15 հազար կմ-ը մեկ",
+          "en": "Once a year or every 10–15 thousand km",
+          "ru": "Раз в год или каждые 10–15 тыс. км"
+        }
+      }
+    ],
     "featured": false,
     "variants": [
       {
@@ -358,6 +485,9 @@
       "black",
       "grey"
     ],
+    "colorPhotos": {
+      "orange": 1
+    },
     "images": [
       "/images/products/glasses-holder/1",
       "/images/products/glasses-holder/2"
@@ -372,6 +502,24 @@
       "en": "Leather magnetic clip for the sun visor with the Deepal logo, in colours that match Deepal interiors. Your glasses stay within reach and don't fall.",
       "ru": "Кожаный магнитный держатель на солнцезащитный козырёк с логотипом Deepal, в цветах салона Deepal. Очки всегда под рукой и не падают."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Կաշի, մագնիսական փական",
+          "en": "Leather, magnetic clip",
+          "ru": "Кожа, магнитный зажим"
+        }
+      },
+      {
+        "type": "install",
+        "text": {
+          "hy": "Ամրացվում է արևապաշտպան հովարին",
+          "en": "Clips onto the sun visor",
+          "ru": "Крепится на солнцезащитный козырёк"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -392,6 +540,10 @@
       "orange",
       "grey"
     ],
+    "colorPhotos": {
+      "orange": 1,
+      "grey": 3
+    },
     "images": [
       "/images/products/seat-covers/1",
       "/images/products/seat-covers/2",
@@ -408,6 +560,24 @@
       "en": "Soft Alcantara covers for the front Deepal seats. Protect the original upholstery and add comfort. Full-interior sets available on request.",
       "ru": "Мягкие чехлы из алькантары для передних сидений Deepal. Защищают родную обивку и добавляют комфорт. Комплект на весь салон — по запросу."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Ալկանտարա",
+          "en": "Alcantara",
+          "ru": "Алькантара"
+        }
+      },
+      {
+        "type": "set",
+        "text": {
+          "hy": "Առջևի 2 նստատեղ, ամբողջ սրահը՝ ըստ պահանջի",
+          "en": "2 front seats, full interior on request",
+          "ru": "2 передних сиденья, весь салон — по запросу"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -427,6 +597,10 @@
       "orange",
       "black"
     ],
+    "colorPhotos": {
+      "orange": 1,
+      "black": 3
+    },
     "images": [
       "/images/products/leg-rest-set/1",
       "/images/products/leg-rest-set/2",
@@ -443,6 +617,16 @@
       "en": "Covers for the 2 front seats, including a cover for the passenger leg rest. Seat-belt side matched for left-hand drive. Send your model and year for the right version.",
       "ru": "Чехлы на 2 передних сиденья с чехлом на подножку пассажира. Под левый руль. Напишите модель и год — подберём версию."
     },
+    "facts": [
+      {
+        "type": "set",
+        "text": {
+          "hy": "Առջևի 2 նստատեղ և ուղևորի ոտքերի հենարան",
+          "en": "2 front seats and the passenger leg rest",
+          "ru": "2 передних сиденья и подножка пассажира"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -463,6 +647,10 @@
       "orange",
       "black"
     ],
+    "colorPhotos": {
+      "orange": 1,
+      "black": 4
+    },
     "images": [
       "/images/products/soft-seat-set/1",
       "/images/products/soft-seat-set/2",
@@ -479,6 +667,16 @@
       "en": "Soft, breathable covers with the Deepal logo for SL03, S05 and S07. Comfortable in any season.",
       "ru": "Мягкие дышащие чехлы с логотипом Deepal для SL03, S05 и S07. Комфортны в любое время года."
     },
+    "facts": [
+      {
+        "type": "set",
+        "text": {
+          "hy": "Ամբողջ սրահի նստատեղերը",
+          "en": "Seats of the full interior",
+          "ru": "Сиденья всего салона"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -514,6 +712,16 @@
       "en": "Mounts on the back of the front seat so rear passengers always have tissues within reach.",
       "ru": "Крепится на спинку переднего сиденья — салфетки всегда под рукой у задних пассажиров."
     },
+    "facts": [
+      {
+        "type": "install",
+        "text": {
+          "hy": "Ամրացվում է նստատեղի հետևի մասին",
+          "en": "Mounts on the back of the seat",
+          "ru": "Крепится на спинку сиденья"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -536,6 +744,12 @@
       "blue",
       "red"
     ],
+    "colorPhotos": {
+      "silver": 2,
+      "black": 1,
+      "blue": 4,
+      "red": 1
+    },
     "images": [
       "/images/products/pedals/1",
       "/images/products/pedals/2",
@@ -552,6 +766,16 @@
       "en": "Aluminium pedal covers with anti-slip rubber inserts. A sporty look and better grip.",
       "ru": "Алюминиевые накладки на педали с антискользящими резиновыми вставками. Спортивный вид и лучшее сцепление."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Ալյումին և հակասահող ռետին",
+          "en": "Aluminium and anti-slip rubber",
+          "ru": "Алюминий и нескользящая резина"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -583,6 +807,24 @@
       "en": "Wiper blades with a mount made for your model. Natural rubber, SK5 steel strip and an aerodynamic guide plate for a clean, quiet wipe. Send us your model and year for the right size.",
       "ru": "Щётки стеклоочистителя с креплением под вашу модель. Натуральная резина, стальная пластина SK5 и аэродинамический спойлер — чисто и тихо. Напишите модель и год, чтобы подобрать размер."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Բնական ռետին, SK5 պողպատ",
+          "en": "Natural rubber, SK5 steel",
+          "ru": "Натуральная резина, сталь SK5"
+        }
+      },
+      {
+        "type": "install",
+        "text": {
+          "hy": "Ամրակը՝ Ձեր մոդելի համար",
+          "en": "Mount made for your model",
+          "ru": "Крепление под вашу модель"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -632,6 +874,10 @@
       "orange",
       "purple"
     ],
+    "colorPhotos": {
+      "orange": 3,
+      "purple": 2
+    },
     "images": [
       "/images/products/anti-kick-pad/1",
       "/images/products/anti-kick-pad/2",
@@ -649,6 +895,16 @@
       "en": "A soft cover for the back of the front-seat console, protecting it from rear passengers' feet — no more scuffs or kicks. Easy, tool-free fit. Orange and purple.",
       "ru": "Мягкий чехол на заднюю часть консоли передних сидений — защищает от ударов и царапин ногами задних пассажиров. Лёгкая установка без инструментов. Оранжевый и фиолетовый."
     },
+    "facts": [
+      {
+        "type": "install",
+        "text": {
+          "hy": "Առանց գործիքների",
+          "en": "No tools needed",
+          "ru": "Без инструментов"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -667,6 +923,10 @@
       "orange",
       "purple"
     ],
+    "colorPhotos": {
+      "orange": 2,
+      "purple": 1
+    },
     "images": [
       "/images/products/anti-kick-set/1",
       "/images/products/anti-kick-set/2",
@@ -682,6 +942,16 @@
       "en": "Protects the backs of both front seats and the rear console from shoe marks and scratches — especially handy with children in the back. A 3-piece set made for the Deepal S07. Orange or purple.",
       "ru": "Защищает спинки обоих передних сидений и заднюю часть консоли от следов обуви и царапин — особенно удобно, если сзади ездят дети. Комплект из 3 частей для Deepal S07. Оранжевый или фиолетовый."
     },
+    "facts": [
+      {
+        "type": "set",
+        "text": {
+          "hy": "3 մաս՝ 2 նստատեղի թիկունք և հետևի կոնսոլ",
+          "en": "3 pieces: 2 seat backs and the rear console",
+          "ru": "3 части: 2 спинки сидений и задняя консоль"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -700,6 +970,10 @@
       "orange",
       "purple"
     ],
+    "colorPhotos": {
+      "orange": 1,
+      "purple": 2
+    },
     "images": [
       "/images/products/armrest-cover/1",
       "/images/products/armrest-cover/2",
@@ -715,6 +989,16 @@
       "en": "A soft quilted cover for the centre armrest. It covers the top and both sides, protects from wear and stains, and makes long drives more comfortable. Made for the Deepal S07. Orange or purple.",
       "ru": "Мягкий стёганый чехол на центральный подлокотник. Закрывает верх и бока, защищает от износа и пятен и делает долгую дорогу комфортнее. Для Deepal S07. Оранжевый или фиолетовый."
     },
+    "facts": [
+      {
+        "type": "set",
+        "text": {
+          "hy": "1 ծածկոց՝ վերևի և կողքերի համար",
+          "en": "1 cover for the top and both sides",
+          "ru": "1 чехол: верх и обе стороны"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -748,6 +1032,16 @@
       "en": "A silicone pad for the built-in fridge compartment on the S07 and S09.",
       "ru": "Силиконовая подкладка для отсека встроенного холодильника на S07 и S09."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Սիլիկոն",
+          "en": "Silicone",
+          "ru": "Силикон"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -768,6 +1062,10 @@
       "orange",
       "purple"
     ],
+    "colorPhotos": {
+      "orange": 3,
+      "purple": 1
+    },
     "images": [
       "/images/products/window-button-covers/1",
       "/images/products/window-button-covers/2",
@@ -784,6 +1082,32 @@
       "en": "Silicone covers for the door window-switch buttons — a 4-piece set (driver panel + 3 passenger doors). Protects against scratches and wear, fits on without glue. Orange and purple.",
       "ru": "Силиконовые накладки на кнопки стеклоподъёмников — комплект из 4 штук (панель водителя + 3 двери пассажиров). Защищают от царапин и износа, устанавливаются без клея. Оранжевый и фиолетовый."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "Սիլիկոն",
+          "en": "Silicone",
+          "ru": "Силикон"
+        }
+      },
+      {
+        "type": "set",
+        "text": {
+          "hy": "4 հատ՝ վարորդի և 3 ուղևորի դռների համար",
+          "en": "4 pieces: driver and 3 passenger doors",
+          "ru": "4 шт.: дверь водителя и 3 пассажирские"
+        }
+      },
+      {
+        "type": "install",
+        "text": {
+          "hy": "Առանց սոսինձի",
+          "en": "No glue needed",
+          "ru": "Без клея"
+        }
+      }
+    ],
     "featured": false
   },
   {
@@ -817,6 +1141,16 @@
       "en": "A self-adhesive chrome \"DEEPAL\" letter emblem for the trunk or hood, in 2 styles — Classic (block letters) and Sport (script logo). Easy to fit, no special tools needed.",
       "ru": "Самоклеящаяся хромированная надпись «DEEPAL» для багажника или капота, в 2 стилях — классический (буквами) и спорт (курсив). Легко устанавливается, без специальных инструментов."
     },
+    "facts": [
+      {
+        "type": "install",
+        "text": {
+          "hy": "Ինքնասոսնձվող, առանց հատուկ գործիքների",
+          "en": "Self-adhesive, no special tools",
+          "ru": "Самоклеящаяся, без специальных инструментов"
+        }
+      }
+    ],
     "variants": [
       {
         "id": "classic",
@@ -874,6 +1208,24 @@
       "en": "A 100% TPE trunk mat, molded to the exact shape of your car. Unlike standard rubber, TPE won't stiffen or crack in the cold and has no odour. Waterproof and easy to wipe clean.",
       "ru": "Коврик в багажник из 100% TPE, повторяющий точную форму багажника. В отличие от обычной резины, TPE не твердеет и не трескается на морозе и не имеет запаха. Водонепроницаемый, легко моется."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "100% TPE",
+          "en": "100% TPE",
+          "ru": "100% TPE"
+        }
+      },
+      {
+        "type": "care",
+        "text": {
+          "hy": "Ջրակայուն, հեշտ մաքրվում է",
+          "en": "Waterproof, wipes clean",
+          "ru": "Водонепроницаемый, легко чистится"
+        }
+      }
+    ],
     "featured": true
   },
   {
@@ -908,6 +1260,32 @@
       "en": "A 100% TPE floor mat set for the front and rear. The textured surface won't slip, and unlike standard rubber, TPE won't crack in the cold and wipes clean with water.",
       "ru": "Комплект ковриков в салон из 100% TPE — перед и зад. Рельефная поверхность не скользит, а TPE, в отличие от обычной резины, не трескается на морозе и легко моется водой."
     },
+    "facts": [
+      {
+        "type": "material",
+        "text": {
+          "hy": "100% TPE",
+          "en": "100% TPE",
+          "ru": "100% TPE"
+        }
+      },
+      {
+        "type": "set",
+        "text": {
+          "hy": "Առջևի և հետևի գորգեր",
+          "en": "Front and rear mats",
+          "ru": "Передние и задние коврики"
+        }
+      },
+      {
+        "type": "care",
+        "text": {
+          "hy": "Մաքրվում է ջրով",
+          "en": "Wipes clean with water",
+          "ru": "Моется водой"
+        }
+      }
+    ],
     "featured": true
   }
 ]

@@ -46,6 +46,16 @@ for (const [i, p] of products.entries()) {
   if (!Array.isArray(p.models) || !p.models.length) err(`${at}: "models" must list at least one model`)
   for (const m of p.models ?? []) if (!modelIds.has(m)) err(`${at}: unknown model "${m}" (allowed: ${[...modelIds].join(', ')})`)
   for (const c of p.colors ?? []) if (!colors.has(c)) err(`${at}: unknown colour "${c}" — add it to src/config/catalog.json`)
+  for (const m of Object.keys(p.years ?? {})) if (!p.models?.includes(m)) err(`${at}: "years" has "${m}", which is not in "models"`)
+  for (const f of p.facts ?? []) {
+    if (!locales.hy.product.facts[f.type]) err(`${at}: unknown fact type "${f.type}" (allowed: ${Object.keys(locales.hy.product.facts).join(', ')})`)
+    if (!hasText(f.text)) err(`${at}: fact "${f.type}" text missing in ${missingLangs(f.text)}`)
+  }
+  for (const [c, n] of Object.entries(p.colorPhotos ?? {})) {
+    if (!p.colors?.includes(c)) err(`${at}: "colorPhotos" has "${c}", which is not in "colors"`)
+    if (!p.images?.[n - 1]) err(`${at}: "colorPhotos" → ${c}: there is no photo number ${n}`)
+  }
+  if (!p.hidden && p.colors?.length > 1 && !p.colorPhotos) warnOnce(`${at}: no "colorPhotos" — tapping a colour won't change the photo`)
   if (!['in_stock', 'preorder', 'coming_soon'].includes(p.status)) err(`${at}: "status" must be "in_stock", "preorder" or "coming_soon"`)
   if (!p.priceOnRequest && typeof p.price !== 'number') err(`${at}: "price" must be a number, or set "priceOnRequest": true`)
   if (!hasText(p.name)) err(`${at}: "name" missing in ${missingLangs(p.name)}`)

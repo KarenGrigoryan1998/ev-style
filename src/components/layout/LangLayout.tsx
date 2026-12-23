@@ -54,7 +54,8 @@ export function LangLayout({ lang }: { lang: Lang }) {
         <Outlet />
       </main>
       <Footer />
-      <MobileContactBar />
+      {/* Product pages have one floating order button instead (ProductOrderBar) */}
+      {!/\/product\//.test(pathname) && <MobileContactBar />}
       <SocialDock />
       <Toast />
       <PhotoGuard />

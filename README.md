@@ -48,9 +48,14 @@ By hand:
      "variants": [                        // optional choices (e.g. filter type, glossy/matte)
        { "id": "smoked", "name": { "hy": "...", "en": "Smoked", "ru": "..." } }
      ],
+     "colorPhotos": { "black": 2 },       // optional: which photo shows each colour (1 = first)
      "images": [],                        // filled automatically by import-media — don't edit
      "name": { "hy": "...", "en": "...", "ru": "..." },
      "description": { "hy": "...", "en": "...", "ru": "..." },
+     "years": { "S07": "2025–2026" },      // optional: confirmed fitting years per model
+     "facts": [                           // optional: material | set | install | care | replace | works | versions
+       { "type": "material", "text": { "hy": "...", "en": "Silicone", "ru": "..." } }
+     ],
      "featured": false                    // true = on the home page (keep 8 for even rows)
    }
    ```

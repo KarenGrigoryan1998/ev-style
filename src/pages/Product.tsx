@@ -2,15 +2,17 @@
  * Phase 2 — Product page: gallery, video, compatible models, colours, price, badges,
  * "Order via WhatsApp" (with model picker) and related products.
  */
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { Expand, Hourglass, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useParams } from 'react-router-dom'
+import { Check, Expand, Hourglass, PlayCircle, Truck, Wrench, Zap } from 'lucide-react'
 import { Seo } from '@/components/layout/Seo'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { ProductImage } from '@/components/product/ProductImage'
 import { ImageLightbox } from '@/components/product/ImageLightbox'
 import { ProductBadges } from '@/components/product/ProductBadges'
 import { ColorDots } from '@/components/product/ColorDots'
+import { ProductFacts } from '@/components/product/ProductFacts'
+import { ProductOrderBar } from '@/components/product/ProductOrderBar'
 import { ProductCard } from '@/components/product/ProductCard'
 import { buttonClass } from '@/components/ui/Button'
 import { MessengerIcon, WhatsAppIcon } from '@/components/ui/BrandIcons'
@@ -25,13 +27,36 @@ import NotFound from './NotFound'
 
 export default function Product() {
   const { slug = '' } = useParams()
-  const { t, lang, to } = useLang()
+  const { t, lang } = useLang()
   const modelName = useModelName()
   const product = getProductBySlug(slug)
   const [active, setActive] = useState(0)
   const [variantId, setVariantId] = useState<string>('')
   const [showVideo, setShowVideo] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [color, setColor] = useState('')
+  const location = useLocation()
+  const orderButtons = useRef<HTMLDivElement>(null)
+
+  const chooseColor = (c: string) => {
+    setColor(c)
+    const photo = product?.colorPhotos?.[c]
+    if (photo) {
+      setActive(photo - 1)
+      setShowVideo(false)
+    }
+  }
+
+  // Another product opened → start fresh, in the colour chosen on its card (if any)
+  useEffect(() => {
+    setVariantId('')
+    setShowVideo(false)
+    setLightboxOpen(false)
+    const c = (location.state as { color?: string } | null)?.color ?? ''
+    const known = product?.colors.includes(c) ? c : ''
+    setColor(known)
+    setActive((product?.colorPhotos?.[known] ?? 1) - 1)
+  }, [product?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (product) track('ViewContent', productParams(product))
@@ -42,12 +67,22 @@ export default function Product() {
   const name = product.name[lang]
   const alt = productAlt(product, lang)
   const variant = product.variants?.find((v) => v.id === variantId)
-  /** Name used in the order message — includes the chosen type */
-  const orderName = variant ? `${name} — ${variant.name[lang]}` : name
+  /** Name used in the order message — includes the chosen type and colour */
+  const orderName = `${name}${variant ? ` — ${variant.name[lang]}` : ''}${color ? ` (${t(`colors.${color}`)})` : ''}`
   const price = formatProductPrice(product)
   const related = getRelatedProducts(product)
   const thumbs = product.images
   const crumbs = [{ name: t('common.home'), path: '/' }, { name: t('catalog.title'), path: '/catalog' }, { name }]
+
+  const colorPicker = product.colors.length > 0 && (
+    <>
+      <p className="mb-2 text-xs uppercase tracking-wider text-mist-500">{t('colors.label')}</p>
+      <ColorDots product={product} size="md" selected={color} onSelect={chooseColor} />
+      {color && !product.colorPhotos?.[color] && product.colors.length > 1 && (
+        <p className="mt-2 text-sm text-mist-400" role="status">{t('colors.noPhoto')}</p>
+      )}
+    </>
+  )
 
   return (
     <div className="pb-20 pt-24 sm:pt-28">
@@ -124,6 +159,8 @@ export default function Product() {
                 )}
               </div>
             )}
+            {/* Phones: right under the photo, so the change is visible. Computers: under the car models */}
+            {colorPicker && <div className="mt-5 lg:hidden">{colorPicker}</div>}
           </div>
 
           {/* Info */}
@@ -145,23 +182,23 @@ export default function Product() {
               </ContactButton>
             )}
             <p className="mt-5 text-pretty leading-relaxed text-mist-300">{product.description[lang]}</p>
+            {product.facts && <ProductFacts facts={product.facts} />}
 
             <div className="mt-6 space-y-4">
               <div>
                 <p className="mb-2 text-xs uppercase tracking-wider text-mist-500">{t('product.compatibleModels')}</p>
                 <ul className="flex flex-wrap gap-2">
                   {product.models.map((m) => (
-                    <li key={m}>
-                      <Link
-                        to={to(`/catalog/${m.toLowerCase()}`)}
-                        className="block rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-mist-300 transition-colors hover:border-ev/40 hover:text-ev"
-                      >
-                        {modelName(m)}
-                      </Link>
+                    <li key={m} className="flex items-center gap-1.5 rounded-lg bg-white/[0.05] px-3 py-1.5 text-sm text-mist-300">
+                      <Check size={14} className="shrink-0 text-ev" aria-hidden />
+                      {modelName(m)}
+                      {product.years?.[m] && <span className="text-mist-400">{product.years[m]}</span>}
                     </li>
                   ))}
                 </ul>
+                <p className="mt-2 text-sm text-mist-400">{t('product.yearAsk')}</p>
               </div>
+              {colorPicker && <div className="hidden lg:block">{colorPicker}</div>}
               {product.variants && product.variants.length > 0 && (
                 <div>
                   <p className="mb-2 text-xs uppercase tracking-wider text-mist-500">{t('product.type')}</p>
@@ -185,18 +222,9 @@ export default function Product() {
                   </div>
                 </div>
               )}
-              {product.colors.length > 0 && (
-                <div>
-                  <p className="mb-2 text-xs uppercase tracking-wider text-mist-500">{t('colors.label')}</p>
-                  <div className="flex items-center gap-3">
-                    <ColorDots colors={product.colors} size="md" />
-                    <span className="text-sm text-mist-400">{product.colors.map((c) => t(`colors.${c}`)).join(', ')}</span>
-                  </div>
-                </div>
-              )}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div ref={orderButtons} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ContactButton channel="messenger" placement="product" product={product} orderName={orderName} className={buttonClass('facebook', 'lg', 'w-full sm:w-auto')}>
                 <MessengerIcon size={22} /> {t('common.orderMessenger')}
               </ContactButton>
@@ -243,6 +271,7 @@ export default function Product() {
           </section>
         )}
       </div>
+      <ProductOrderBar product={product} orderName={orderName} mainButtons={orderButtons} />
     </div>
   )
 }

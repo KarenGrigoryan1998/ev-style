@@ -1,6 +1,6 @@
 import { site } from '@/config/site'
 import { findModel } from '@/config/catalog'
-import { LANGS, localizedPath } from './i18n'
+import i18n, { LANGS, localizedPath } from './i18n'
 import { imgSrc } from './products'
 import type { Lang, Product } from './types'
 
@@ -84,6 +84,7 @@ export function productJsonLd(p: Product, lang: Lang) {
     brand: { '@type': 'Brand', name: site.brand },
     image: p.images.map((i) => abs(imgSrc(i, 1440))),
     isAccessoryOrSparePartFor: p.models.map((m) => ({ '@type': 'Product', name: findModel(m)?.name ?? m })),
+    ...(p.facts ? { additionalProperty: p.facts.map((f) => ({ '@type': 'PropertyValue', name: i18n.t(`product.facts.${f.type}`, { lng: lang }), value: f.text[lang] })) } : {}),
     url,
   }
   if (site.commerce.showPrices && !p.priceOnRequest && p.price != null) {

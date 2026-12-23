@@ -44,6 +44,7 @@
   },
   "colors": {
     "label": "Colours",
+    "noPhoto": "No separate photo in this colour yet. Message us and we'll help you choose.",
     "black": "Black",
     "silver": "Silver",
     "white": "White",
@@ -268,7 +269,17 @@
     "zoom": "Zoom in on the photo",
     "prev": "Previous photo",
     "next": "Next photo",
-    "close": "Close"
+    "close": "Close",
+    "yearAsk": "Tell us your car's year and we'll check the fit before you order.",
+    "facts": {
+      "material": "Material",
+      "set": "What's included",
+      "install": "Fitting",
+      "care": "Care",
+      "replace": "When to replace",
+      "works": "How it works",
+      "versions": "Versions"
+    }
   },
   "notFound": {
     "title": "Page not found",

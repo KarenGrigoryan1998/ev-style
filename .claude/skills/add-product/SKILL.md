@@ -47,6 +47,8 @@ Copy an existing entry. Rules:
 - `price`: number from the notes (prices are hidden on the site but kept in data), else `null` + `"priceOnRequest": true`.
 - `status`: `preorder` unless the user says it's in stock (only pre-order shows a badge). `isNew: true` for new products. `freeInstallation`: only if the user says so.
 - `colors`: ids from `catalog.json` that the photos actually show.
+- `colorPhotos`: with 2+ colours, which photo shows each colour, e.g. `{ "orange": 1, "purple": 2 }` (1 = first photo, in import order). Leave out colours without a photo. Re-check it whenever photos are added or reordered.
+- `facts`: 1–3 short facts (types: `material`, `set`, `install`, `care`, `replace`, `works`, `versions`), and `years` per model, e.g. `{ "S07": "2025–2026" }`. Only what the user or supplier files confirm; never guess.
 - `variants`: optional `[{ "id", "name": {hy,en,ru}, "note"?: {hy,en,ru} }]` for types/finishes.
 - `images`: leave `[]` — the importer fills it.
 - `name` / `description`: write all three languages — Armenian first and natural (not word-for-word from English), 1–3 short sentences: what it is, benefit, fit. Never claim stock, prepayment, or certifications you can't see.
