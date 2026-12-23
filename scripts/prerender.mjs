@@ -12,8 +12,8 @@ const dist = path.resolve('dist')
 const { render, MODELS, productSlugs, brandSlugs } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
-// Keep an un-rendered copy as the fallback for unknown URLs (see vercel.json)
-fs.writeFileSync(path.join(dist, 'spa.html'), template)
+// Unknown URLs: Vercel serves 404.html with a real 404 status (the app then draws the "not found" page)
+fs.writeFileSync(path.join(dist, '404.html'), template.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />'))
 
 const langs = [
   { lang: 'hy', prefix: '' },

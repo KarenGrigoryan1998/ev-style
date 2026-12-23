@@ -5,7 +5,7 @@ description: Add a new product (or new photos of an existing product) to the EVS
 
 # Add a product from the EVStyle folder
 
-Photos live in `~/Documents/EVStyle/products/<Folder>/` (path = `SOURCE` in `scripts/media.config.mjs`; override with `EVSTYLE_SRC`). The site never reads that folder directly — `npm run import-media` converts photos into `public/` and fills `images` in `src/data/products.json`.
+Photos live in `~/Documents/EVStyle/01 Products/<Folder>/` (often in a `Photos` subfolder) (path = `SOURCE` in `scripts/media.config.mjs`; override with `EVSTYLE_SRC`). The site never reads that folder directly — `npm run import-media` converts photos into `public/` and fills `images` in `src/data/products.json`.
 
 ## 1. Find it
 
@@ -16,7 +16,7 @@ npm run find-new-products -- <part of name>   # the user named it, e.g. "tail", 
 
 - **New folder** → new product (continue below).
 - **New photos in an existing product folder** → add them to that product's entry in `scripts/media.config.mjs` (or nothing to do if the entry is `{ folder }` without `photos`), then go to step 5.
-- Nothing found → list `~/Documents/EVStyle/products` and ask which folder they mean (names may be Armenian, Russian-transliterated or misspelled, e.g. "Windshiled Wiper", "Բարձ Սիդելնիկի").
+- Nothing found → list `~/Documents/EVStyle/01 Products` and ask which folder they mean (names may be Armenian, Russian-transliterated or misspelled, e.g. "Windshiled Wiper", "Բարձ Սիդելնիկի").
 
 ## 2. Look at the photos
 
@@ -24,7 +24,7 @@ npm run find-new-products -- <part of name>   # the user named it, e.g. "tail", 
 node scripts/contact-sheet.mjs "<Folder>" <scratchpad>/sheet.jpg
 ```
 
-Read the sheet image. Work out: what the product is, which car models it fits (Deepal logo/model text on the photo), colours, finishes/types (→ `variants`), and the best **main photo** (sharp, product clearly visible, preferably purple or orange interior shots; tall flat-lays are padded automatically, not cropped). Open single photos at full size if text on them matters. Check `~/Documents/EVStyle/EVStyle_notes.txt` for the price and any variants.
+Read the sheet image. Work out: what the product is, which car models it fits (Deepal logo/model text on the photo), colours, finishes/types (→ `variants`), and the best **main photo** (sharp, product clearly visible, preferably purple or orange interior shots; tall flat-lays are padded automatically, not cropped). Open single photos at full size if text on them matters. Check `~/Documents/EVStyle/04 Business/EVStyle_notes.txt` for the price and any variants.
 
 ## 3. Register the photos — `scripts/media.config.mjs` → `PRODUCTS`
 
@@ -33,7 +33,9 @@ Read the sheet image. Work out: what the product is, which car models it fits (D
 'tail-lights': { folder: 'Tail Lights', photos: ['best.jpg', 'other.jpg'] }, // when the main photo isn't first alphabetically
 ```
 
-Skip screenshots, invoices, numbered collages and near-duplicates.
+A tall photo with a banner printed under the picture → `{ file: 'x.jpg', cutBottom: <pixels> }`; tall photo where only one end matters → `{ file, crop: 'top' | 'bottom' }`; wide photo that must not be cropped → `{ file, pad: true }`.
+
+Skip screenshots, invoices, numbered collages, near-duplicates, and photos that show a different version of the product (tell the user which).
 
 ## 4. Create the catalogue entry — `src/data/products.json`
 
@@ -57,6 +59,8 @@ npm run import-media -- <id>
 npm run check
 npm run build
 ```
+
+**Watermark — always, on every photo.** `import-media` stamps a transparent "EVStyle Armenia" in the centre by itself (`scripts/watermark.mjs`); it must print `✓ watermark: N photo(s) stamped`. Never put a product photo on the site without it. If photos were added to `public/images/products` any other way, run `npm run watermark`. It never stamps twice. Look at the result to confirm the text is visible. The only clean copy is `public/images/share/<id>.jpg` (ad catalogue and link preview — Meta/TikTok may reject watermarked ads).
 
 Fix anything `check` reports. Then preview (`npx vite preview --port 4173`) and screenshot `/product/<slug>` (desktop + 390px phone) to confirm the photos and texts look right; stop the preview server afterwards.
 

@@ -37,6 +37,7 @@ export function ProductsGrid() {
             <Reveal as="li" delay={(list.length % 4) * 0.05}>
               <Link
                 to={to('/catalog')}
+                state={{ showAll: true }}
                 className="group flex h-full min-h-[14rem] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-ev/30 bg-ev/[0.04] p-5 text-center transition-colors hover:border-ev/60 hover:bg-ev/[0.08]"
               >
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ev/15 text-ev transition-transform group-hover:scale-110">

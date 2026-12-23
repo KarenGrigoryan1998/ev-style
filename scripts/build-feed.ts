@@ -44,7 +44,8 @@ for (const p of products) {
   const out = path.join(shareDir, `${p.id}.jpg`)
   keep.add(`${p.id}.jpg`)
   if (!fs.existsSync(src)) throw new Error(`${p.id}: missing ${path.relative(root, src)} — run npm run import-media`)
-  if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs) continue
+  // Normally saved by scripts/watermark.mjs from the clean photo (ads don't accept watermarks) — only fill gaps here
+  if (fs.existsSync(out)) continue
   await sharp(src).resize(1200, 1200, { fit: 'cover' }).jpeg({ quality: 84, mozjpeg: true }).toFile(out)
   console.log(`  + images/share/${p.id}.jpg`)
 }

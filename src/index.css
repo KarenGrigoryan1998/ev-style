@@ -43,3 +43,109 @@
 @media (max-width: 767px) {
   body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
 }
+
+/* ── Photos: no dragging, selecting or long-press "Save image" (see PhotoGuard.tsx) ── */
+img, video, canvas {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ── Hero ── */
+.hero-scene { position: relative; height: min(74vw, 560px, max(68svh, 230px)); margin-top: 4rem; overflow: hidden; }
+.hero-picture { position: absolute; inset: 0; animation: ignite 1.9s both; mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 74%, transparent); }
+.hero-picture > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero-picture > canvas { transition: opacity .8s; }
+@media (min-width: 1280px) {
+  /* Starts just right of the headline, whatever the screen width */
+  .hero-scene { position: absolute; inset: 0 0 0 calc(50% - 150px); height: auto; margin: 0; }
+  .hero-picture {
+    inset: 50% 0 auto; aspect-ratio: 1.5; transform: translateY(-46%);
+    mask-image: linear-gradient(to right, transparent, #000 9%), linear-gradient(to bottom, transparent, #000 22%, #000 80%, transparent);
+    mask-composite: intersect;
+  }
+}
+/* The car "wakes up": dark → flicker → full light */
+@keyframes ignite {
+  0% { filter: brightness(.08) saturate(.3); }
+  28% { filter: brightness(.12) saturate(.3); }
+  32% { filter: brightness(.8); }
+  37% { filter: brightness(.18); }
+  46% { filter: brightness(.9); }
+  51% { filter: brightness(.35); }
+  70% { filter: brightness(1.35); }
+  100% { filter: none; }
+}
+.rise { animation: rise .8s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+.rise-word { display: inline-block; overflow: hidden; padding: .06em .04em .18em; margin: -.06em -.04em -.18em; vertical-align: bottom; }
+.rise-word > span { display: inline-block; animation: rise-word .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes rise-word { from { transform: translateY(115%) rotate(4deg); } }
+.scene-progress { position: absolute; inset: 0; transform-origin: left; background: rgba(113, 219, 61, .28); animation: fill linear both; }
+@keyframes fill { from { transform: scaleX(0); } }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: shine 4.5s 2s infinite;
+}
+@keyframes shine { 25%, 100% { transform: translateX(120%) skewX(-20deg); } }
+
+/* ── Logo (components/layout/Logo.tsx, LogoSnow.tsx) ── */
+.logo-letters { clip-path: inset(27% 0 0 0); animation: logo-letters 1s .25s cubic-bezier(.22, 1, .36, 1) both; }
+.logo-car { clip-path: inset(0 0 73% 0); animation: logo-car 1.25s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes logo-letters { from { clip-path: inset(27% 100% 0 0); } }
+@keyframes logo-car { from { transform: translateX(-75%); opacity: 0; } }
+.logo-shine { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url(/images/logo.webp) 0 0 / 100% 100% no-repeat; mask: url(/images/logo.webp) 0 0 / 100% 100% no-repeat; }
+.logo-shine::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; transform: translateX(-130%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(10, 30, 5, .55) 30%, #fff 50%, rgba(10, 30, 5, .55) 70%, transparent); animation: logo-shine 9s 1.6s infinite;
+}
+@keyframes logo-shine { 14%, 100% { transform: translateX(330%) skewX(-20deg); } }
+.logo-caps path { stroke-width: 10; }
+.logo-caps path { animation: snow-pile 9s cubic-bezier(.3, .6, .5, 1) both; }
+@keyframes snow-pile { from { stroke-width: 0; opacity: 0; } 8% { opacity: 1; } }
+.logo-flake { position: absolute; top: -14px; border-radius: 50%; background: #fff; opacity: 0; animation: logo-flake linear infinite; }
+@keyframes logo-flake { 12% { opacity: .95; } 75% { opacity: .8; } 100% { opacity: 0; transform: translate(var(--drift), 54px); } }
+/* Mouse over the logo (Logo.tsx → shake): on its own wrapper, so the drive-in of the car line never replays */
+.is-shaking .logo-rev { animation: logo-rev .5s ease-in-out; }
+.is-shaking .logo-caps g { animation: snow-off .55s ease-in both; }
+@keyframes logo-rev { 25% { transform: translateX(-3px) rotate(-1.5deg); } 60% { transform: translateX(4px) rotate(.8deg); } }
+@keyframes snow-off { 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+
+/* ── Animated cars (components/car) ── */
+.car-stage { background: radial-gradient(ellipse 70% 60% at 50% 72%, rgba(113, 219, 61, .16), transparent), linear-gradient(#0c0f13, #12161b); }
+.road-dashes { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .28) 0 46px, transparent 46px 110px); }
+.road-dashes.is-moving { animation: road 1.8s .35s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes road { from { background-position-x: 1320px; } to { background-position-x: 0; } }
+.car-lights, .car-trace { opacity: 0; }
+.car-run .car-lights { animation: lights-on .7s 1.55s both; }
+@keyframes lights-on { 0% { opacity: 0; } 20% { opacity: .9; } 35% { opacity: .1; } 55% { opacity: 1; } 70% { opacity: .5; } 100% { opacity: 1; } }
+.car-run .car-trace { stroke-dasharray: .22 .78; animation: trace 1.8s 1.2s ease-in-out both; }
+@keyframes trace { 0% { opacity: 0; stroke-dashoffset: 1; } 15%, 80% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+.car-run .car-sweep { animation: sweep 5.5s 2.2s ease-in-out infinite; }
+@keyframes sweep { 0% { transform: translateX(0) skewX(-18deg); } 38%, 100% { transform: translateX(900px) skewX(-18deg); } }
+/* Same timing as the car itself (CarStage), so the wheels roll instead of slipping */
+.car-wheel { transform-box: fill-box; transform-origin: center; }
+.car-run .car-wheel { animation: roll-in 1.7s .35s cubic-bezier(.16, 1, .3, 1) both; }
+.car-gone .car-wheel { animation: roll-out .65s cubic-bezier(.6, 0, .9, .4) both; }
+@keyframes roll-in { from { transform: rotate(-1080deg); } }
+@keyframes roll-out { to { transform: rotate(1080deg); } }
+/* The body dips when braking, then settles */
+.car-run .car-body { transform-box: fill-box; transform-origin: 60% 100%; animation: brake 1.9s .35s both; }
+@keyframes brake { 0% { transform: rotate(-.5deg); } 45% { transform: rotate(.9deg) translateY(1px); } 68% { transform: rotate(-.45deg); } 84% { transform: rotate(.15deg); } 100% { transform: none; } }
+
+/* ── Cards: tilt towards the mouse + moving light (lib: usePointerGlow.ts) ── */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out, border-color .3s, box-shadow .3s; }
+.spotlight::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity .35s;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(166, 234, 130, .15), transparent 65%);
+}
+@media (hover: hover) { .spotlight:hover::before { opacity: 1; } }
+.pop-in { animation: rise .6s cubic-bezier(.22, 1, .36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  .tilt { transform: none; }
+  .logo-flake, .logo-shine { display: none; }
+}

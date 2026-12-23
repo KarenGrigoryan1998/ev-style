@@ -77,3 +77,13 @@ Walks every pre-rendered page in `dist/` and checks: `<title>` present and ≤60
 ## After you deploy
 
 Resubmit `sitemap.xml` in Google Search Console for `https://evstyle.am/` (Sitemaps → add `sitemap.xml`), and use URL Inspection → Request Indexing for the new `/brand/deepal` and `/brand/changan` pages (and any model hub pages you consider priority) so Google picks up the new content faster than organic recrawl.
+
+
+## Update, December 2026 — "Deepal / Changan accessories Armenia"
+
+- Home title names both brands and Armenia in all 3 languages. The line above the main heading says the same.
+- `/brand/changan` had one model. It now also lists the Deepal models (Deepal is a Changan brand), with its own text, more products and a FAQ. Each brand has its own text and description: `brand.intro.<id>` and `brand.description.<id>` in the locale files. **A new brand needs both, in all 3 languages.**
+- Every page links to both brand pages from the footer.
+- Product titles name the car models when they fit in 60 characters (`productTitle` in `src/lib/seo.ts`).
+- Unknown addresses should now return a real 404 (`dist/404.html`; the catch-all rewrite in `vercel.json` is gone). Before, they returned 200. Check after deploy: `curl -I https://evstyle.am/nope` → 404.
+- The delivery TODO above is done: the site says Yerevan and all of Armenia.

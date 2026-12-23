@@ -2,10 +2,10 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Seo } from '@/components/layout/Seo'
 import { Hero } from '@/components/sections/Hero'
+import { CarPicker } from '@/components/sections/CarPicker'
 import { ProductsGrid } from '@/components/sections/ProductsGrid'
 import { HowToOrder } from '@/components/sections/HowToOrder'
 import { WhyUs } from '@/components/sections/WhyUs'
-import { Gallery } from '@/components/sections/Gallery'
 import { Reviews } from '@/components/sections/Reviews'
 import { FAQ } from '@/components/sections/FAQ'
 import { FollowUs } from '@/components/sections/FollowUs'
@@ -14,6 +14,7 @@ import { SeoIntro } from '@/components/sections/SeoIntro'
 import { useLang } from '@/hooks/useLang'
 import { useFaqItems } from '@/hooks/useFaqItems'
 import { storeJsonLd, faqJsonLd } from '@/lib/seo'
+import { SCENES, SCENE_SIZES, sceneSrc, sceneSrcSet } from '@/config/scenes'
 import faqIds from '@/data/faq.json'
 
 export default function Home() {
@@ -37,16 +38,16 @@ export default function Home() {
         path="/"
         jsonLd={[storeJsonLd(lang), faqJsonLd(faqItems.map((i) => ({ q: i.title, a: i.content })))]}
         preloadImage={{
-          href: '/images/hero/poster-960.webp',
-          srcSet: '/images/hero/poster-480.webp 480w, /images/hero/poster-960.webp 960w, /images/hero/poster-1440.webp 1440w',
-          sizes: '(min-width:1024px) 520px, 90vw',
+          href: sceneSrc(SCENES[0].id),
+          srcSet: sceneSrcSet(SCENES[0].id),
+          sizes: SCENE_SIZES,
         }}
       />
       <Hero />
+      <CarPicker />
       <ProductsGrid />
       <HowToOrder />
       <WhyUs />
-      <Gallery />
       <Reviews />
       <FAQ />
       <FollowUs />

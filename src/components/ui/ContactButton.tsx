@@ -3,6 +3,7 @@ import { site } from '@/config/site'
 import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
 import { contactHref, copyOrderMessage } from '@/lib/contact'
+import { myCarFor } from '@/lib/myCar'
 import { productParams, track, type ContactChannel, type Placement } from '@/lib/analytics'
 import type { Product } from '@/lib/types'
 
@@ -33,11 +34,14 @@ export function ContactButton({ channel, placement, product, orderName, model, o
   const external = href.startsWith('http')
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (product) track('Lead', { ...productParams(product, model), channel, placement })
+    // No car chosen on this page → use the one the visitor chose earlier, if the product fits it
+    const car = model ?? myCarFor(product)
+    const carLabel = car ? modelName(car) : undefined
+    if (product) track('Lead', { ...productParams(product, car), channel, placement })
     else track('Contact', { channel, placement })
     // Rebuild the link at click time — the pre-rendered HTML can't know the ad campaign (ref tag)
-    if (channel === 'whatsapp') e.currentTarget.href = contactHref(channel, name, modelLabel, lang)
-    if (channel === 'messenger' && name) copyOrderMessage(name, modelLabel, lang)
+    if (channel === 'whatsapp') e.currentTarget.href = contactHref(channel, name, carLabel, lang)
+    if (channel === 'messenger' && name) copyOrderMessage(name, carLabel, lang)
     onClick?.(e)
   }
 

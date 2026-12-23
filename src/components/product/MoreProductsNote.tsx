@@ -17,7 +17,7 @@ export function MoreProductsNote({ className = '', placement }: { className?: st
     { channel: 'whatsapp', label: 'WhatsApp', Icon: WhatsAppIcon, color: 'text-[#25D366]' },
     { channel: 'viber', label: 'Viber', Icon: ViberIcon, color: 'text-[#A78BFA]' },
   ]
-  const small = buttonClass('secondary', 'md', 'min-w-0 !h-auto flex-col !gap-1 !px-2 py-2.5 text-xs sm:!h-11 sm:flex-row sm:!gap-1.5 sm:!px-3 sm:py-0 sm:text-sm')
+  const small = buttonClass('secondary', 'md', 'min-w-0 !h-auto flex-col !gap-1 !px-2 py-2.5 text-xs max-[359px]:!px-1 max-[359px]:!text-[11px] sm:!h-11 sm:flex-row sm:!gap-1.5 sm:!px-3 sm:py-0 sm:text-sm')
   return (
     <aside
       className={`relative overflow-hidden rounded-2xl border border-ev/30 bg-gradient-to-r from-ev/[0.10] via-ev/[0.05] to-transparent p-5 sm:p-6 ${className}`}

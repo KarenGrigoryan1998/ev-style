@@ -4,7 +4,6 @@ import hy from '@/locales/hy.json'
 import en from '@/locales/en.json'
 import ru from '@/locales/ru.json'
 import { site } from '@/config/site'
-import { formatAmd } from './formatPrice'
 import type { Lang } from './types'
 
 export const LANGS: Lang[] = ['hy', 'en', 'ru']
@@ -55,7 +54,6 @@ i18n.use(initReactI18next).init({
     escapeValue: false,
     // Business values from site.ts are available in every translation string
     defaultVariables: {
-      freeFrom: formatAmd(c.freeDeliveryThreshold),
       percent: c.preorderDiscountPercent,
       days: c.inStockDeliveryDays,
       weeks: c.preorderWeeks,

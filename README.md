@@ -10,6 +10,8 @@ React + Vite + TypeScript + Tailwind · react-router · react-i18next (ՀԱՅ / 
 npm install
 npm run dev            # http://localhost:3000
 npm run import-media   # photos from your EVStyle folder → public/ (+ fills "images" in products.json)
+npm run watermark      # transparent "EVStyle Armenia" on every product/gallery photo (import-media runs it too)
+npm run scenes         # hero scenes + depth maps from the artwork in "02 Content/Posts"
 npm run check          # checks products, translations and photos for mistakes
 npm run find-new-products  # new photo folders / photos in your EVStyle folder that aren't on the site yet
 npm run sitemap        # public/sitemap.xml + robots.txt (all languages, catalogue, products)
@@ -68,13 +70,16 @@ The product page `/product/<slug>` in all 3 languages, the catalogue entry and t
 | Show / hide prices | `showPrices` in `src/config/site.ts` (hidden now → "Price — message us") |
 | Car models, categories, colour swatches | `src/config/catalog.json` |
 | Products | `src/data/products.json` |
-| Product / gallery / hero photos and videos | `scripts/media.config.mjs` → `npm run import-media` |
+| Hero scenes (animated header) | `scripts/build-scenes.mjs`, light positions in `src/config/scenes.ts` |
+| Snow on the logo (1 Dec – end of Feb, every year; preview with `?winter=1`) | `src/config/season.ts` |
+| Animated car drawings (traced shape, paint, wheels per model) | `src/config/carShapes.ts` |
+| Product / gallery photos and videos | `scripts/media.config.mjs` → `npm run import-media` |
 | All texts (3 languages) | `src/locales/hy.json`, `en.json`, `ru.json` |
 | FAQ (which questions, order) | `src/data/faq.json` (texts in locale files under `faq.items`) |
 | Reviews | `src/data/reviews.json` — the section and its menu link appear once there is a review without `"placeholder": true`; empty `"name"` shows "S07 owner" |
 | Design colours | `tailwind.config.ts` (green `#71DB3D`, graphite `#252831` from the logo) |
 
-Business numbers (`15 000 ֏`, `10%`, `1–2 days`, `2–4 weeks`) come from `site.ts` and are inserted into every translation automatically.
+Business numbers (`10%`, `1–2 days`, `2–4 weeks`) come from `site.ts` and are inserted into every translation automatically.
 
 ## Ordering flow
 

@@ -1,13 +1,12 @@
 {
   "meta": {
-    "title": "EVStyle Armenia — Deepal, EV & hybrid car accessories",
-    "description": "Accessories for Deepal, Changan and other electric and hybrid cars in Armenia. 10% off on pre-order, delivery in Yerevan.",
-    "catalogTitle": "Catalogue — EVStyle Armenia",
+    "title": "Deepal & Changan accessories in Armenia | EVStyle",
+    "description": "Accessories for Deepal, Changan and other electric and hybrid cars in Armenia. 10% off on pre-order, delivery nationwide.",
+    "catalogTitle": "EV accessories catalogue, Armenia | EVStyle",
     "notFoundTitle": "Page not found — EVStyle Armenia",
     "catalogModelTitle": "{{model}} accessories in Armenia | EVStyle",
-    "catalogModelDescription": "Accessories for the {{model}} with real photos. Delivery in Yerevan, pre-order from China with {{percent}}% off.",
-    "brandTitle": "{{brand}} accessories in Armenia | EVStyle",
-    "brandDescription": "{{brand}} car accessories in Armenia for the whole model lineup, with real photos and delivery in Yerevan."
+    "catalogModelDescription": "Accessories for the {{model}} with real photos. Delivery across Armenia, pre-order from China with {{percent}}% off.",
+    "brandTitle": "{{brand}} accessories in Armenia | EVStyle"
   },
   "nav": {
     "products": "Products",
@@ -34,7 +33,8 @@
     "writeUs": "Message us",
     "orderMessenger": "Order via Messenger",
     "orWhatsApp": "or WhatsApp",
-    "messageCopied": "Message copied — paste it in Messenger"
+    "messageCopied": "Message copied — paste it in Messenger",
+    "photoProtected": "© EVStyle Armenia — photos are protected"
   },
   "badges": {
     "preorder": "Sale −{{percent}}%",
@@ -67,15 +67,23 @@
     "OTHER_short": "Other EV"
   },
   "hero": {
-    "eyebrow": "Deepal · Changan & other EVs / hybrids",
+    "eyebrow": "Deepal & Changan accessories in Armenia",
     "title": "Make your EV look and feel premium",
     "subtitle": "Accessories for electric and hybrid cars in Armenia — direct from verified factories. Pick up or get it delivered.",
     "ctaPrimary": "Choose accessories",
     "ctaSecondary": "Message us on Facebook",
-    "videoLabel": "Glowing Deepal logo at night"
+    "videoLabel": "Glowing Deepal logo at night",
+    "scenes": {
+      "label": "Choose a scene",
+      "studio": "Studio",
+      "garage": "Garage",
+      "winter": "Winter night"
+    },
+    "lightsOn": "Switch lights on",
+    "lightsOff": "Switch lights off"
   },
   "trust": {
-    "delivery": "Free delivery in Arabkir, in Yerevan from {{freeFrom}}",
+    "delivery": "Delivery in Yerevan and all over Armenia",
     "installation": "Free installation on selected items",
     "preorder": "{{percent}}% off pre-orders",
     "photos": "Real photos & video before you buy"
@@ -107,7 +115,7 @@
       },
       "s4": {
         "title": "Receive it",
-        "text": "Free delivery in Arabkir, in Yerevan from {{freeFrom}}, or pick up. Free installation on selected items."
+        "text": "We deliver in Yerevan and ship to the regions with HayPost. You can also pick up. Free installation on selected items."
       }
     }
   },
@@ -137,15 +145,6 @@
       }
     }
   },
-  "gallery": {
-    "eyebrow": "In the car",
-    "title": "See how it looks",
-    "subtitle": "Photos and short videos. More on our Facebook, Instagram and TikTok.",
-    "more": "More on our pages",
-    "videoFollow": "EVStyle — new arrivals",
-    "videoLogo": "Glowing logo",
-    "photoAlt": "EVStyle accessory in the car {{n}}"
-  },
   "reviews": {
     "eyebrow": "Customer reviews",
     "title": "Reviews",
@@ -173,7 +172,7 @@
       },
       "deliveryPayment": {
         "q": "Delivery and payment options",
-        "a": "Delivery within Arabkir district is free. Elsewhere in Yerevan delivery is free for orders from {{freeFrom}}. You can also pick up by appointment. Payment in cash or by bank transfer when you receive the item."
+        "a": "We deliver in Yerevan and all over Armenia. To the regions we ship with HayPost. You can also pick up by appointment. Payment in cash or by bank transfer when you receive the item."
       },
       "returns": {
         "q": "Can I return or exchange?",
@@ -191,7 +190,7 @@
   },
   "seoIntro": {
     "heading": "EVStyle Armenia — accessories for electric cars",
-    "text": "EVStyle Armenia offers EV accessories in Armenia — electric and hybrid car accessories in Yerevan and across the country. Our range includes Deepal accessories for the SL03, S05, S07 and other models, as well as accessories for Changan and other electric cars. Every product comes with real photos and a clear description, so you know exactly what you're ordering. Products ship directly from vetted factories in China, with {{percent}}% off on pre-order. Delivery within the Arabkir district of Yerevan is free; elsewhere in Yerevan it's free for orders from {{freeFrom}}. Our lineup keeps growing with new models and products, so every EV and hybrid owner in Armenia can find the right accessories for their car.",
+    "text": "EVStyle Armenia offers EV accessories in Armenia — electric and hybrid car accessories in Yerevan and across the country. Our range includes Deepal accessories for the SL03, S05, S07 and other models, as well as accessories for Changan and other electric cars. Every product comes with real photos and a clear description, so you know exactly what you're ordering. Products ship directly from vetted factories in China, with {{percent}}% off on pre-order. We deliver in Yerevan and all over Armenia. Our lineup keeps growing with new models and products, so every EV and hybrid owner in Armenia can find the right accessories for their car.",
     "more": "Read more",
     "less": "Show less"
   },
@@ -237,28 +236,31 @@
     "model": "Model",
     "category": "Category",
     "all": "All",
-    "search": "Search…",
-    "sort": "Sort",
-    "sortFeatured": "Featured",
-    "sortPriceAsc": "Price: low to high",
-    "sortPriceDesc": "Price: high to low",
     "results": "{{count}} products",
     "empty": "Nothing on the site matches these filters — but we may still have it or can order it. Message us.",
     "modelH1": "{{model}} accessories in Armenia",
-    "modelIntro": "EVStyle carries accessories made for the {{model}} — interior and exterior pieces, each shown with real photos and a clear description. Products come from vetted factories in China, and pre-orders get {{percent}}% off (delivery usually takes about {{weeks}} weeks). Delivery within the Arabkir district of Yerevan is free, and elsewhere in Yerevan it's free for orders from {{freeFrom}}. Below you'll find every accessory currently available or on pre-order for the {{model}}.",
+    "modelIntro": "EVStyle carries accessories made for the {{model}} — interior and exterior pieces, each shown with real photos and a clear description. Products come from vetted factories in China, and pre-orders get {{percent}}% off (delivery usually takes about {{weeks}} weeks). We deliver in Yerevan and all over Armenia. Below you'll find every accessory currently available or on pre-order for the {{model}}.",
     "otherModelsTitle": "Other {{brand}} models",
-    "backToBrand": "← All {{brand}} accessories"
+    "backToBrand": "← All {{brand}} accessories",
+    "allCategories": "All types"
   },
   "brand": {
     "h1": "{{brand}} accessories in Armenia",
     "modelsTitle": "Models",
-    "intro": "EVStyle carries accessories for {{brand}} cars across the whole model lineup, with real photos and descriptions. Products come from vetted factories in China, with {{percent}}% off on pre-order (usually about {{weeks}} weeks). Pick your {{brand}} model below to see the accessories available for it."
+    "intro": {
+      "deepal": "Deepal accessories in Armenia for the SL03, S05, S07, S09 and L07: seat covers, floor and trunk mats, steering wheel covers, a glowing logo, radiator nets and more, all with real photos. {{percent}}% off on pre-order, delivery in Yerevan and all over Armenia. Choose your model to see what fits.",
+      "changan": "Changan accessories in Armenia for the Nevo Q05 and for Changan's Deepal brand: SL03, S05, S07, S09 and L07. Floor and trunk mats, seat covers, filters and more, all with real photos. Don't see your Changan model? Message us and we'll try to find it. We deliver in Yerevan and all over Armenia."
+    },
+    "description": {
+      "deepal": "Deepal accessories in Armenia for the SL03, S05, S07, S09 and L07: seat covers, floor and trunk mats, glowing logo. Delivery in Yerevan and nationwide.",
+      "changan": "Changan and Deepal accessories in Armenia for the Nevo Q05, SL03, S05, S07 and more, with real photos. Delivery in Yerevan and nationwide."
+    }
   },
   "product": {
     "compatibleModels": "Compatible models",
     "deliveryPreorder": "Ask us about availability — in-stock items are delivered in {{days}} days, or pre-order with {{percent}}% off",
     "deliveryComingSoon": "Coming soon — follow us for updates",
-    "freeDelivery": "Free delivery in Arabkir, in Yerevan from {{freeFrom}}",
+    "delivery": "Delivery in Yerevan and all over Armenia",
     "related": "You may also like",
     "video": "Video",
     "deliveryAsk": "Ask us about availability — items in stock are delivered in {{days}} days",
@@ -283,5 +285,11 @@
     "text": "All accessories with filters by model and category. Pick your car:",
     "cta": "Open catalogue",
     "moreCount": "+{{count}} more products"
+  },
+  "carPicker": {
+    "eyebrow": "Your car",
+    "title": "Which car do you drive?",
+    "subtitle": "Choose a model — we will show only what fits it.",
+    "cta": "See accessories ({{count}})"
   }
 }

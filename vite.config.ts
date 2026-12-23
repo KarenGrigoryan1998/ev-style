@@ -12,7 +12,7 @@ const prerenderedPreview = (): Plugin => ({
       if (!path.extname(url)) {
         const file = path.join('dist', url, 'index.html')
         if (fs.existsSync(file)) req.url = path.posix.join(url, 'index.html')
-        else if (!fs.existsSync(path.join('dist', url))) req.url = '/spa.html'
+        else if (!fs.existsSync(path.join('dist', url))) req.url = '/404.html'
       }
       next()
     })

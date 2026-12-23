@@ -652,6 +652,72 @@
     "featured": false
   },
   {
+    "id": "anti-kick-set",
+    "slug": "deepal-s07-anti-kick-pad-set",
+    "category": "interior",
+    "models": [
+      "S07"
+    ],
+    "price": null,
+    "priceOnRequest": true,
+    "status": "preorder",
+    "freeInstallation": false,
+    "isNew": true,
+    "colors": [
+      "orange",
+      "purple"
+    ],
+    "images": [
+      "/images/products/anti-kick-set/1",
+      "/images/products/anti-kick-set/2",
+      "/images/products/anti-kick-set/3"
+    ],
+    "name": {
+      "hy": "Նստատեղերի թիկունքի պաշտպանիչ հավաքածու՝ 3 մաս",
+      "en": "Anti-kick pad set — 3 pieces",
+      "ru": "Защитный комплект на спинки сидений — 3 части"
+    },
+    "description": {
+      "hy": "Պաշտպանում է առջևի երկու նստատեղերի թիկունքը և հետևի կոնսոլը ոտքերի հետքերից ու քերծվածքներից․ հատկապես հարմար է, երբ հետևում երեխաներ են նստում։ Հավաքածուն 3 մասից է և նախատեսված է Deepal S07-ի համար։ Գույներ՝ նարնջագույն և մանուշակագույն։",
+      "en": "Protects the backs of both front seats and the rear console from shoe marks and scratches — especially handy with children in the back. A 3-piece set made for the Deepal S07. Orange or purple.",
+      "ru": "Защищает спинки обоих передних сидений и заднюю часть консоли от следов обуви и царапин — особенно удобно, если сзади ездят дети. Комплект из 3 частей для Deepal S07. Оранжевый или фиолетовый."
+    },
+    "featured": false
+  },
+  {
+    "id": "armrest-cover",
+    "slug": "deepal-s07-armrest-cover",
+    "category": "interior",
+    "models": [
+      "S07"
+    ],
+    "price": null,
+    "priceOnRequest": true,
+    "status": "preorder",
+    "freeInstallation": false,
+    "isNew": true,
+    "colors": [
+      "orange",
+      "purple"
+    ],
+    "images": [
+      "/images/products/armrest-cover/1",
+      "/images/products/armrest-cover/2",
+      "/images/products/armrest-cover/3"
+    ],
+    "name": {
+      "hy": "Արմնկակալի ծածկոց",
+      "en": "Armrest cover",
+      "ru": "Чехол на подлокотник"
+    },
+    "description": {
+      "hy": "Փափուկ կարված ծածկոց կենտրոնական արմնկակալի համար․ ծածկում է վերևը և կողքերը, պաշտպանում մաշվածությունից ու բծերից և ավելի հարմար դարձնում երկար ճանապարհը։ Նախատեսված է Deepal S07-ի համար։ Գույներ՝ նարնջագույն և մանուշակագույն։",
+      "en": "A soft quilted cover for the centre armrest. It covers the top and both sides, protects from wear and stains, and makes long drives more comfortable. Made for the Deepal S07. Orange or purple.",
+      "ru": "Мягкий стёганый чехол на центральный подлокотник. Закрывает верх и бока, защищает от износа и пятен и делает долгую дорогу комфортнее. Для Deepal S07. Оранжевый или фиолетовый."
+    },
+    "featured": false
+  },
+  {
     "id": "fridge-silicone-pad",
     "slug": "fridge-silicone-pad",
     "category": "interior",

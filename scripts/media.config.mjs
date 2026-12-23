@@ -8,6 +8,8 @@
  *   { photos: ['Folder/a.jpg', '../top-level.jpg'] }   → paths relative to products/
  *   { photos: [{ file: 'wide-screenshot.png', pad: true }] } → pad to a square instead of
  *     center-cropping (for a wide/landscape photo where cropping would cut off the subject)
+ *   { photos: [{ file: 'tall.jpg', crop: 'bottom' }] } → square cut from the 'top' or 'bottom' of a tall photo
+ *   { photos: [{ file: 'banner.jpg', cutBottom: 490 }] } → first removes that many pixels from the bottom (printed banner)
  *
  * After editing, run:  npm run import-media   (converts to WebP and fills "images" in products.json)
  */
@@ -55,6 +57,24 @@ export const PRODUCTS = {
       'openart-image_1795711721894_57219db9_1795711722368_612b06f7.jpg',
       'openart-image_1795711983539_810a1773_1795711983841_d40b044d.jpg',
       'openart-image_1795712203289_d6a1f5e0_1795712203999_cf0d55e5.jpg',
+    ],
+  },
+  'anti-kick-set': {
+    folder: 'Anti Kick pad set',
+    photos: [
+      // The bottom of these two is an empty orange banner
+      { file: 'openart-a0Aa8YXAEdf9wRwZ1aGuw_66fdb6fccb874d27b8c04b5554543a28_1798062222532_feb01fe7.jpg', cutBottom: 490 },
+      { file: 'openart-image_1798062063842_b59af64b_1798062063909_cc6eb233.jpg', cutBottom: 490 },
+      { file: 'openart-image_1798062346635_94b0517c_1798062346844_8b72079a.jpg', crop: 'bottom' },
+    ],
+  },
+  'armrest-cover': {
+    folder: 'Handrest Cover',
+    // "WhatsApp Image 2026-12-23" is left out on purpose: it shows another model (smooth, no side flaps)
+    photos: [
+      'O1CN01FqAtXE1CnIcRQzUUf_!!2217254080125-0-cib.jpg',
+      'O1CN01qnFtPy1CnIcSEApgM_!!2217254080125-0-cib.jpg',
+      'O1CN01qIEW5I1CnIcQz4sEt_!!2217254080125-0-cib.jpg',
     ],
   },
   'fridge-silicone-pad': {
@@ -197,15 +217,11 @@ export const GALLERY = [
   'Seat Covers/2. Soft Sl03S05S07 full set/openart-image_1791967157355_2c63d7cd_1791967158234_61280ab5.jpg',
 ]
 
-/** Hero poster (relative to products/) */
-export const HERO_POSTER = 'Light Emblem/openart-image_1792703797343_b782a95c_1792703798871_be707813.jpg'
-
 /** Logo source (relative to SOURCE) — the flat background is removed automatically */
 export const LOGO = 'main-2.jpg'
 
 /** Videos: destination in /public → source (relative to SOURCE) */
 export const VIDEOS = {
-  'videos/hero.mp4': '02 Content/Videos/deepal_logo_glow_12s.mp4',
   'videos/gallery/follow.mp4': '02 Content/Videos/evstyle_follow_16s_music.mp4',
   'videos/gallery/logo-glow.mp4': '01 Products/Light Emblem/Videos/LightEmblem_glow_12s.mp4',
   'videos/products/trunk-mat.mp4': '01 Products/TPE Mat/Trunk Mats/Video/38C0JhKpKxmSkygg85T.mp4',

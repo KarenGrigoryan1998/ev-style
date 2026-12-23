@@ -1,6 +1,9 @@
+import { useRef } from 'react'
+import { m, useScroll, useSpring, useTransform } from 'framer-motion'
 import { MessageCircle, MousePointerClick, PackageCheck, Truck } from 'lucide-react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Reveal } from '@/components/ui/Reveal'
+import { CarArt } from '@/components/car/CarArt'
 import { useLang } from '@/hooks/useLang'
 
 const STEPS = [
@@ -12,14 +15,24 @@ const STEPS = [
 
 export function HowToOrder() {
   const { t } = useLang()
+  // A small car drives from step 1 to step 4 as you scroll
+  const ref = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 22 })
+  const left = useTransform(progress, [0, 1], ['0%', '88%'])
   return (
     <section id="how-to-order" className="section overflow-hidden bg-night-950" aria-labelledby="how-title">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px glow-line opacity-30" aria-hidden />
       <div className="container">
         <SectionTitle id="how-title" eyebrow={t('howTo.eyebrow')} title={t('howTo.title')} subtitle={t('howTo.subtitle')} />
-        <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {/* connecting line on desktop */}
-          <div className="pointer-events-none absolute left-[12%] right-[12%] top-[2.6rem] hidden h-px bg-gradient-to-r from-ev/0 via-ev/40 to-ev/0 lg:block" aria-hidden />
+        <div className="relative mb-5 hidden h-14 lg:block" aria-hidden>
+            <div className="absolute inset-x-0 bottom-0 h-[2px] rounded bg-white/10" />
+            <m.div style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left rounded bg-ev shadow-glow" />
+            <m.div style={{ left }} className="absolute bottom-[-5px] w-[12%]">
+              <CarArt model="S07" className="w-full" />
+            </m.div>
+          </div>
+        <ol ref={ref} className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {STEPS.map(({ key, Icon }, i) => (
             <Reveal as="li" key={key} delay={i * 0.08} className="relative">
               {/* Phones: compact row (icon left, text right). sm+: tall card as before */}

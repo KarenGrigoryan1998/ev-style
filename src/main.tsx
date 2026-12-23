@@ -27,6 +27,6 @@ const app = (
   </StrictMode>
 )
 
-// Pages are pre-rendered at build time → hydrate; the SPA fallback (spa.html) is empty → render
+// Pages are pre-rendered at build time → hydrate; the page for unknown URLs (404.html) is empty → render
 if (root.hasChildNodes()) hydrateRoot(root, app)
 else createRoot(root).render(app)

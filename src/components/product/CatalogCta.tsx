@@ -21,7 +21,8 @@ export function CatalogCta({ className = '' }: { className?: string }) {
           <div>
             <h3 className="text-xl font-bold text-white sm:text-2xl">{t('catalogCta.title')}</h3>
             <p className="mt-1 text-sm text-mist-300 sm:text-base">{t('catalogCta.text')}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            {/* Phones: the car picker is just above, so only the button */}
+            <div className="mt-4 hidden flex-wrap gap-2 sm:flex">
               {MODELS.map((m) => (
                 <Link
                   key={m.id}
@@ -34,7 +35,7 @@ export function CatalogCta({ className = '' }: { className?: string }) {
             </div>
           </div>
         </div>
-        <Link to={to('/catalog')} className={buttonClass('primary', 'lg', 'w-full shrink-0 lg:w-auto')}>
+        <Link to={to('/catalog')} state={{ showAll: true }} className={buttonClass('primary', 'lg', 'w-full shrink-0 lg:w-auto')}>
           {t('catalogCta.cta')} <ArrowRight size={18} aria-hidden />
         </Link>
       </div>

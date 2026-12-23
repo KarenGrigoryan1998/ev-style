@@ -67,7 +67,6 @@ export const site = {
     currency: 'AMD',
     /** false = prices are hidden, cards say "Price — message us" (prices stay in products.json) */
     showPrices: false,
-    freeDeliveryThreshold: 15000,
     preorderDiscountPercent: 10,
     inStockDeliveryDays: '1–2',
     preorderWeeks: '2–4',

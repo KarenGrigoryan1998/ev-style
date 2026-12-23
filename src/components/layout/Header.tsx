@@ -62,7 +62,7 @@ export function Header() {
         {t('nav.skip')}
       </a>
       <div className="container flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
-        <Logo />
+        <Logo animated />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {NAV.map((n) => (

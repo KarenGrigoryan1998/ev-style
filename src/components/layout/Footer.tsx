@@ -1,14 +1,20 @@
+import { useEffect, useState } from 'react'
 import { MapPin, Phone } from 'lucide-react'
 import { Logo } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { NAV, NavEntry } from './Header'
 import { SocialLinks } from './SocialLinks'
+import { Link } from 'react-router-dom'
+import { BRANDS } from '@/config/brands'
 import { useLang } from '@/hooks/useLang'
 import { site } from '@/config/site'
 import { setConsent, trackingEnabled } from '@/lib/analytics'
 
 export function Footer() {
-  const { t, lang } = useLang()
+  const { t, lang, to } = useLang()
+  // Filled in after load: the pages are built in advance, so a year in the HTML would be wrong (and break hydration) from 1 January
+  const [year, setYear] = useState('')
+  useEffect(() => setYear(`${new Date().getFullYear()} `), [])
   return (
     <footer className="relative border-t border-white/[0.06] bg-night-950">
       <div className="glow-line absolute inset-x-0 top-0 h-px opacity-40" aria-hidden />
@@ -38,9 +44,15 @@ export function Footer() {
           </address>
           <SocialLinks className="mt-6" />
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-1">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 text-sm sm:grid-cols-1">
           {NAV.map((n) => (
-            <NavEntry key={n.key} item={n} className="text-mist-400 transition-colors hover:text-white" />
+            <NavEntry key={n.key} item={n} className="block py-2 text-mist-400 transition-colors hover:text-white" />
+          ))}
+          {/* Every page links to the brand pages → Google sees them as important */}
+          {BRANDS.filter((b) => b.published).map((b) => (
+            <Link key={b.id} to={to(`/brand/${b.id}`)} className="block py-2 text-mist-400 transition-colors hover:text-white">
+              {t('brand.h1', { brand: b.name })}
+            </Link>
           ))}
         </nav>
         <div className="flex flex-col items-start gap-4 md:items-end">
@@ -51,7 +63,7 @@ export function Footer() {
       <div className="border-t border-white/[0.05]">
         <div className="container flex flex-col gap-2 py-6 text-xs text-mist-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.brandFull}. {t('footer.rights')}
+            © {year}{site.brandFull}. {t('footer.rights')}
             {trackingEnabled && (
               <>
                 {' · '}

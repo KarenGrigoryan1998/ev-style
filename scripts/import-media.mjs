@@ -9,6 +9,7 @@
  *  - each photo → public/images/products/<id>/<n>-480.webp, -960.webp, -1440.webp
  *    (square; tall flat-lay photos are padded instead of cropped)
  *  - writes the "images" list of every product in src/data/products.json — never edit it by hand
+ *  - stamps a transparent "EVStyle Armenia" in the centre of every photo (scripts/watermark.mjs)
  *  - removes image folders of products that no longer exist
  *
  * Where photos come from: scripts/media.config.mjs
@@ -16,7 +17,8 @@
 import sharp from 'sharp'
 import fs from 'node:fs'
 import path from 'node:path'
-import { GALLERY, HERO_POSTER, LOGO, PRODUCTS, SOURCE, VIDEOS } from './media.config.mjs'
+import { GALLERY, LOGO, PRODUCTS, SOURCE, VIDEOS } from './media.config.mjs'
+import { watermarkAll } from './watermark.mjs'
 
 const PUB = path.resolve('public')
 const PRODUCTS_JSON = path.resolve('src/data/products.json')
@@ -42,14 +44,18 @@ function productPhotos(id, entry) {
 }
 
 async function toWebp(photo, outDir, name, { square = true } = {}) {
-  const forcePad = typeof photo === 'object'
-  const src = forcePad ? photo.src : photo
+  const opts = typeof photo === 'object' ? photo : {}
+  let src = opts.src ?? photo
   if (!fs.existsSync(src)) return warn('missing', path.relative(SOURCE, src)), false
+  if (opts.cutBottom) {
+    const { data, info } = await sharp(src).rotate().png().toBuffer({ resolveWithObject: true })
+    src = await sharp(data).extract({ left: 0, top: 0, width: info.width, height: info.height - opts.cutBottom }).png().toBuffer()
+  }
   mkdir(outDir)
   // Tall photos (e.g. flat-lays on white) are padded to a square with their own background colour instead of cropped.
   // Wide photos (e.g. a screenshot where nothing should be cropped off) can opt in with { file, pad: true } in media.config.mjs.
   const meta = await sharp(src).rotate().metadata()
-  const tall = square && ((forcePad && photo.pad) || meta.height / meta.width > 1.1)
+  const tall = square && !opts.crop && (opts.pad || meta.height / meta.width > 1.1)
   let bg = { r: 255, g: 255, b: 255 }
   if (tall) {
     const { data } = await sharp(src).extract({ left: 0, top: 0, width: 4, height: 4 }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
@@ -61,7 +67,7 @@ async function toWebp(photo, outDir, name, { square = true } = {}) {
       ? img.resize({ width: w, withoutEnlargement: true })
       : tall
         ? img.resize(w, w, { fit: 'contain', background: bg })
-        : img.resize(w, w, { fit: 'cover', position: 'attention' })
+        : img.resize(w, w, { fit: 'cover', position: opts.crop ?? 'attention' })
     await pipeline.webp({ quality: 78, effort: 5 }).toFile(path.join(outDir, `${name}-${w}.webp`))
   }
   return true
@@ -163,7 +169,6 @@ async function importGallery() {
   } else {
     warn(`gallery: ${GALLERY.length - photos.length} source photo(s) missing — keeping the current gallery`)
   }
-  if (await toWebp(path.join(productsDir, HERO_POSTER), path.join(PUB, 'images', 'hero'), 'poster')) console.log('✓ hero poster')
 }
 
 function copyVideos() {
@@ -188,11 +193,13 @@ async function main() {
   console.log('Source:', SOURCE)
   if (only.length) {
     await importProducts(only)
+    await watermarkAll()
     return
   }
   await makeLogo()
   await importProducts([])
   await importGallery()
+  await watermarkAll()
   copyVideos()
 }
 

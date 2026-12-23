@@ -19,7 +19,7 @@ import { useLang } from '@/hooks/useLang'
 import { useModelName } from '@/hooks/useModelName'
 import { getProductBySlug, getRelatedProducts, imgSrc, productAlt } from '@/lib/products'
 import { formatProductPrice } from '@/lib/formatPrice'
-import { productJsonLd, breadcrumbJsonLd } from '@/lib/seo'
+import { productJsonLd, productTitle, breadcrumbJsonLd } from '@/lib/seo'
 import { productParams, track } from '@/lib/analytics'
 import NotFound from './NotFound'
 
@@ -52,7 +52,7 @@ export default function Product() {
   return (
     <div className="pb-20 pt-24 sm:pt-28">
       <Seo
-        title={`${name} | EVStyle`}
+        title={productTitle(product, lang)}
         description={product.description[lang]}
         path={`/product/${product.slug}`}
         image={product.images[0] ? `/images/share/${product.id}.jpg` : undefined}
@@ -73,7 +73,7 @@ export default function Product() {
           <div>
             <div className="relative overflow-hidden rounded-3xl border border-white/[0.07]">
               {showVideo && product.video ? (
-                <video src={product.video} className="aspect-square w-full bg-night-950 object-cover" autoPlay muted loop playsInline controls />
+                <video src={product.video} className="aspect-square w-full bg-night-950 object-cover" autoPlay muted loop playsInline controls controlsList="nodownload noremoteplayback" disablePictureInPicture />
               ) : (
                 <button
                   type="button"
@@ -222,7 +222,7 @@ export default function Product() {
               )}
               <li className="flex gap-3">
                 <Truck size={18} className="shrink-0 text-ev" aria-hidden />
-                {t('product.freeDelivery')}
+                {t('product.delivery')}
               </li>
             </ul>
           </div>

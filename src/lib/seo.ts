@@ -62,6 +62,15 @@ export function storeJsonLd(lang: Lang) {
   }
 }
 
+/** Product page title that also names the cars: "Armrest cover — Deepal S07 | EVStyle" (max 60 characters) */
+export function productTitle(p: Product, lang: Lang): string {
+  const name = p.name[lang]
+  const cars = p.models.filter((m) => /^(SL|S|L)\d/.test(m))
+  const label = cars.length ? `${/deepal/i.test(name) ? '' : 'Deepal '}${cars.slice(0, 3).join(', ')}` : ''
+  const full = label ? `${name} — ${label}` : name
+  return [`${full} | EVStyle`, full, `${name} | EVStyle`].find((x) => x.length <= 60) ?? name
+}
+
 /** schema.org Product */
 export function productJsonLd(p: Product, lang: Lang) {
   const url = abs(localizedPath(lang, `/product/${p.slug}`))
