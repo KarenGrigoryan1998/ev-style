@@ -52,7 +52,9 @@
     "grey": "Grey",
     "purple": "Purple",
     "blue": "Blue",
-    "red": "Red"
+    "red": "Red",
+    "green": "Green",
+    "brown": "Brown"
   },
   "categories": {
     "all": "All",

@@ -19,6 +19,15 @@ import path from 'node:path'
 export const SOURCE = process.env.EVSTYLE_SRC || path.join(os.homedir(), 'Documents', 'EVStyle')
 
 export const PRODUCTS = {
+  'seatbelt-clip': {
+    folder: 'Safety belt clip',
+    photos: [
+      'S0d413c9f6d064699adaeda0290397d72s.jpg',
+      'Sba1c8025b35e4bffbddb51fe03ff4ef36.jpg',
+      'S7e7847a724354d7e9d80e8ac895f41efF.jpg',
+      'S294874a742db4e7498c23164a6a51fb7h.jpg',
+    ],
+  },
   'glowing-logo': {
     folder: 'Light Emblem',
     photos: [

@@ -1287,5 +1287,48 @@
       }
     ],
     "featured": true
+  },
+  {
+    "id": "seatbelt-clip",
+    "slug": "deepal-seatbelt-buckle-clip",
+    "category": "interior",
+    "models": [
+      "SL03",
+      "S05",
+      "S07",
+      "S09",
+      "L07",
+      "OTHER"
+    ],
+    "price": null,
+    "priceOnRequest": true,
+    "status": "preorder",
+    "freeInstallation": false,
+    "isNew": true,
+    "colors": [
+      "orange",
+      "black",
+      "grey",
+      "blue",
+      "green",
+      "brown"
+    ],
+    "images": [
+      "/images/products/seatbelt-clip/1",
+      "/images/products/seatbelt-clip/2",
+      "/images/products/seatbelt-clip/3",
+      "/images/products/seatbelt-clip/4"
+    ],
+    "name": {
+      "hy": "Անվտանգության գոտու ճարմանդի կափարիչ՝ Deepal լոգոյով",
+      "en": "Seatbelt buckle cover with Deepal logo",
+      "ru": "Чехол на пряжку ремня безопасности с логотипом Deepal"
+    },
+    "description": {
+      "hy": "Կաշվե հյուսվածքով կափարիչ՝ անվտանգության գոտու ճարմանդի համար, Deepal լոգոյով։ Հեշտությամբ ամրացվում է, առանց գործիքների։ Հասանելի է 6 գույնով։",
+      "en": "A leather-finish cover for the seatbelt buckle with the Deepal logo. Snaps on easily, no tools needed. Available in 6 colours.",
+      "ru": "Чехол из экокожи на пряжку ремня безопасности с логотипом Deepal. Легко крепится, без инструментов. Доступен в 6 цветах."
+    },
+    "featured": false
   }
 ]
